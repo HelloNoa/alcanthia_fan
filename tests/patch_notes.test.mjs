@@ -4,7 +4,7 @@ import { mkdtemp, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { extractPatchNotes, findBundleUrl, GAME_SITE, syncPatchNotes, fetchText, validateSnapshot } from "../scripts/patch-notes.mjs";
+import { extractPatchNotes, findPatchNotesBundle, findBundleUrl, GAME_SITE, syncPatchNotes, fetchText, validateSnapshot } from "../scripts/patch-notes.mjs";
 import { updatePatchNotesFile } from "../scripts/sync-patch-notes.mjs";
 import { renderPatchNotesContent } from "../scripts/patch-notes-page.mjs";
 import { preparePages } from "../scripts/prepare-pages.mjs";
@@ -173,4 +173,41 @@ test("Pages artifact contains public routes and excludes private tools and repos
   }
   for (const required of ['index.html', 'patch-notes/index.html', 'data/patch-notes.json', 'js/patch-notes.js', 'plants/index.html', 'calc/adv/index.html']) assert.ok(paths.includes(required));
   await assert.rejects(preparePages(output), { code: 'EEXIST' });
+});
+
+
+test("finds notes in a split entry module without executing the loader", async () => {
+  const main = `${GAME_SITE}assets/main-test.js`;
+  const seen = [];
+  const read = async url => {
+    seen.push(url);
+    return url === bundleUrl ? `globalThis.loaderExecuted = true; const dependencies=["./unused.js"]; import("./main-test.js"); import("./main-test.js")` : literal;
+  };
+  assert.deepEqual(await findPatchNotesBundle(bundleUrl, read), {bundleUrl: main, notes: extractPatchNotes(literal)});
+  assert.deepEqual(seen, [bundleUrl, main]);
+  assert.equal(globalThis.loaderExecuted, undefined);
+});
+
+test("module discovery rejects external imports, cycles, and excessive traversal", async () => {
+  for (const path of ["https://evil.test/assets/main.js", "/api/private.js", "./main.js?x=1"]) {
+    const requests = [];
+    await assert.rejects(findPatchNotesBundle(bundleUrl, async url => {requests.push(url); return `import(${JSON.stringify(path)})`;}), /허용되지/);
+    assert.deepEqual(requests, [bundleUrl]);
+  }
+  await assert.rejects(findPatchNotesBundle(bundleUrl, async () => 'import("./index-test.js")'), /찾지 못/);
+  let calls = 0;
+  await assert.rejects(findPatchNotesBundle(bundleUrl, async () => `import("./chunk-${++calls}.js")`), /한도/);
+  assert.equal(calls, 4);
+  await assert.rejects(findPatchNotesBundle(bundleUrl, async () => literal + literal), /하나로/);
+});
+
+test("split bundle sync records the module containing the notes", async () => {
+  const main = `${GAME_SITE}assets/main-test.js`;
+  const fetchImpl = async url => response(url.endsWith("api/version") ? '{"version":"split-v2"}'
+    : url === GAME_SITE ? '<script type="module" src="./assets/index-test.js"></script>'
+    : url === bundleUrl ? 'import("./main-test.js")' : literal);
+  const result = await syncPatchNotes({fetchImpl});
+  assert.equal(result.source.bundle, main);
+  assert.equal(result.source.version, "split-v2");
+  assert.deepEqual(result.notes, extractPatchNotes(literal));
 });

@@ -208,6 +208,27 @@ export async function fetchText(url, { fetchImpl = fetch, limit = 12_000_000, al
   return Buffer.concat(chunks).toString("utf8");
 }
 
+// Follow literal module imports only; downloaded code is never executed.
+export async function findPatchNotesBundle(entryUrl, read) {
+  const queue = [assertBundleUrl(entryUrl)], visited = new Set();
+  while (queue.length) {
+    const url = queue.shift();
+    if (visited.has(url)) continue;
+    if (visited.size >= 4) throw new Error("패치내역 모듈 탐색 한도를 초과했습니다.");
+    visited.add(url);
+    const bundle = await read(url, 12_000_000);
+    if (/\[\s*\{\s*(?:kind\s*:\s*["'](?:patch|announcement|test-server)["']\s*,\s*)?date\s*:\s*new\s+Date\s*\(/.test(bundle)) {
+      return { bundleUrl: url, notes: extractPatchNotes(bundle) };
+    }
+    const imports = [...bundle.matchAll(/\bimport\s*\(\s*(["'])([^"'\r\n]+)\1\s*\)/g)];
+    for (const match of imports) {
+      const child = assertBundleUrl(new URL(match[2], url).href);
+      if (!visited.has(child) && !queue.includes(child)) queue.push(child);
+    }
+  }
+  throw new Error("공식 게임 모듈에서 패치내역을 찾지 못했습니다.");
+}
+
 export async function syncPatchNotes({ previous, fetchImpl = fetch, now = () => new Date(), force = false } = {}) {
   if (previous) validateSnapshot(previous);
   const read = (url, limit) => fetchText(url, { fetchImpl, limit });
@@ -218,8 +239,8 @@ export async function syncPatchNotes({ previous, fetchImpl = fetch, now = () => 
   };
   const version = await getVersion();
   if (!force && previous?.source.version === version) return previous;
-  const bundleUrl = findBundleUrl(await read(GAME_SITE, 1_000_000));
-  const notes = extractPatchNotes(await read(bundleUrl, 12_000_000));
+  const entryUrl = findBundleUrl(await read(GAME_SITE, 1_000_000));
+  const { bundleUrl, notes } = await findPatchNotesBundle(entryUrl, read);
   // A deployment during collection can mix two versions. Retry on the next run.
   if (await getVersion() !== version) throw new Error("수집 중 게임 버전이 변경되었습니다. 다음 실행에서 다시 확인합니다.");
   return validateSnapshot({
