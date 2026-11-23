@@ -217,7 +217,7 @@ export async function raidSim(body, selectedMode) {
         </div>
         <div class="raid-rule-summary">
           <span>양측 1명씩 교대 행동</span>
-          <span>최대 30턴</span>
+          <span>최대 200행동</span>
           <span>수정구 점술 5레벨 · 25% 부활</span>
           <span>포션 자동 사용</span>
         </div>
@@ -674,7 +674,7 @@ export async function raidSim(body, selectedMode) {
     const sampleElement = query("#raid-sample-body");
     sampleElement.innerHTML = `
       <div class="adv-sample ${sample.victory ? "win" : "lose"}">
-        ${label}: ${isDuel && sample.timedOut ? "무승부 (30턴 초과)" : sample.victory ? "공격 승리" : "방어 승리"} · ${sample.totalTurns ? `${sample.totalTurns}턴` : "전투 없음"}
+        ${label}: ${isDuel && sample.timedOut ? "무승부 (200행동 도달)" : sample.victory ? "공격 승리" : "방어 승리"} · ${sample.totalTurns ? `${sample.totalTurns}턴` : "전투 없음"}
       </div>
       ${flow.markup}
       ${rawLogMarkup(sample)}`;
@@ -731,7 +731,7 @@ export async function raidSim(body, selectedMode) {
           <article>
             <span>${isDuel ? "패배" : "패배 시 평균"}</span>
             <b>${duelResult ? `${duelResult.losses}회` : averageTurn(combined.avgTurnsOnLoss)}</b>
-            <small>최대 30턴</small>
+            <small>최대 200행동</small>
           </article>
         </div>
       </section>

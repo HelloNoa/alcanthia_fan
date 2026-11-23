@@ -28,15 +28,15 @@ export async function advSim(body) {
   const zones = Object.entries(g.zones || {});
   const nm = (c) => g.items[c]?.name || c;
   const maxNightmare = Math.max(0, g.skills?.nightmare?.maxLevel || 3);
-  const nightmareMult = (e) => 2 ** Math.max(0, Math.floor(+e || 0));
-  // 모험 소요 시간 = (턴수+1) × 6초 (La=6000ms)
-  const advSec = (turns) => (turns + 1) * 6;
+  const nightmareMult = (e) => 1 + Math.max(0, Math.floor(+e || 0));
+  // 행동당 2초, 적 행동 불능 차례는 1초. 엔진의 실제 시간 사용.
+  const advSec = (milliseconds) => milliseconds / 1000;
   const fmtSec = (s) => { s = Math.round(s); const m = Math.floor(s / 60); return m ? `${m}분 ${s % 60}초` : `${s}초`; };
 
   const zoneOpts = () => zones.map(([id, z]) =>
-    `<option value="${id}"${id === zoneId ? " selected" : ""}>${z.name} (${(z.monsters || []).length}마리, ${z.rule === "enemy_first" ? "적 선공" : "아군 선공"})</option>`).join("");
+    `<option value="${id}"${id === zoneId ? " selected" : ""}>${z.name} (${(z.monsters || []).length}마리, ${z.rule.startsWith("enemy") ? "적 선공" : "아군 선공"})</option>`).join("");
   const nightmareOpts = () => Array.from({ length: maxNightmare + 1 }, (_, e) => {
-    const label = e === 0 ? "일반" : `악몽 ${e}단계 · HP/MP ×${nightmareMult(e)} · 전리품 +${e}회`;
+    const label = e === 0 ? "일반" : `악몽 ${e}단계 · 능력치 ×${nightmareMult(e)} · 전리품 +${e}회`;
     return `<option value="${e}"${e === nightmare ? " selected" : ""}>${label}</option>`;
   }).join("");
   // 공식 세공 효과 목록에서 선택지를 생성한다. 습격 전용 효과도 표시하되 모험 계산에는 적용하지 않는다.
@@ -131,9 +131,9 @@ export async function advSim(body) {
         <div id="adv-enemies" class="adv-enemies"></div></div>
       <button id="adv-run" class="adv-run">⚔️ 출정 (200회 시뮬)</button>
       <div id="adv-result"></div>
-      <div class="calc-note">💡 데미지 = max(1, ATK×스킬계수×100/(100+DEF)) · 최대 30턴 · 적 전멸 시 승리.
+      <div class="calc-note">💡 데미지 = max(1, ATK×스킬계수×100/(100+DEF)) · 최대 200행동 · 적 전멸 시 승리.
         피해와 남은 HP는 내부적으로 소수 계산되며, 1 미만으로 생존하면 &lt;1로 표시합니다.
-        스마트 유닛(아군)은 우선순위로 스킬 선택, 멍청한 몬스터는 랜덤. 승률은 200개 가상 시드 평균입니다.
+        아군과 모든 몬스터는 전투 상황에 따라 스킬과 대상을 선택합니다. 승률은 200개 가상 시드 평균입니다.
         예지포션은 현재 계정의 다음 모험 시드 1개를 보여주므로, 같은 편성·같은 휴대 포션이면 반복 사용해도 같은 결과가 나올 수 있습니다.</div>
     </div>`;
 
@@ -453,19 +453,19 @@ export async function advSim(body) {
     const z = g.zones[zoneId];
     const mult = nightmareMult(nightmare);
     q("#adv-nightmare-note").innerHTML = nightmare > 0
-      ? `악몽 ${nightmare}단계: 몬스터 HP·MP ×${mult}, 전리품 추가 기회 ${nightmare}회(각 25%)`
-      : `일반 난이도: 몬스터 기본 HP·MP`;
+      ? `악몽 ${nightmare}단계: 몬스터 HP·MP·ATK·DEF ×${mult}, 전리품 추가 기회 ${nightmare}회(각 25%)`
+      : `일반 난이도: 몬스터 기본 능력치`;
     (z.monsters || []).forEach((mid) => {
       const m = g.monsters[mid]; if (!m) return;
       const c = document.createElement("span"); c.className = "adv-enemy";
-      c.innerHTML = `<span class="adv-mic" data-sp="${m.spriteKey}"></span><span class="adv-mn">${m.name}</span><span class="adv-ms">HP${m.hp * mult} MP${m.mp * mult}<br>ATK${m.atk} DEF${m.def}</span>`;
+      c.innerHTML = `<span class="adv-mic" data-sp="${m.spriteKey}"></span><span class="adv-mn">${m.name}</span><span class="adv-ms">HP${m.hp * mult} MP${m.mp * mult}<br>ATK${m.atk * mult} DEF${m.def * mult}</span>`;
       el.appendChild(c);
       monsterIcon(c.querySelector(".adv-mic"), m.spriteKey);
     });
   };
 
   // 후보 장비 풀: 프리미엄(다이아 포함) vs 일반(다이아 제외). 시뮬로 모험가별 최적 선택 (스킬·MP 반영)
-  const EQ_ALL = ["dia_scepter", "dia_plate", "golden_charm", "mana_pendant", "gilded_copper_helm", "silver_necklace", "lava_insignia", "scale_bracelet", "arcane_ring", "platinum_breastplate"]
+  const EQ_ALL = ["dia_scepter", "dia_plate", "dia_crown", "dia_gauntlet", "dia_veil", "dia_sword", "golden_charm", "mana_pendant", "gilded_copper_helm", "silver_necklace", "lava_insignia", "scale_bracelet", "arcane_ring", "platinum_breastplate"]
     .filter((c) => g.equipment_stats[c]);
   const EQ_BUDGET = EQ_ALL.filter((c) => !c.startsWith("dia_"));
   const bestInPool = (pool, stat) => pool.reduce((b, c) => (g.equipment_stats[c][stat] || 0) > (g.equipment_stats[b]?.[stat] ?? -1) ? c : b, pool[0]);
@@ -499,7 +499,7 @@ export async function advSim(body) {
       for (let e = 0; e <= POT_MAXE; e++) {
         const r = winRate(mkp(e, pots), zid, g, 35);
         if (clearE == null && r.rate >= 0.9) clearE = e;
-        if (r.rate >= 0.9 && r.avgTurnsOnWin != null && r.avgTurnsOnWin <= 1.3) { fastE = e; break; }
+        if (r.rate >= 0.9 && r.avgDurationMsOnWin != null && r.avgDurationMsOnWin <= 12000) { fastE = e; break; }
       }
       return { clearE, fastE };
     };
@@ -544,7 +544,7 @@ export async function advSim(body) {
       for (let e = 0; e <= 12; e++) {
         const r = winRate({ adventurers: ids.map((id) => ({ id, equip: eqOf(id), equipEnh: e })), potions: [], skills: {}, difficulty: nightmare }, zid, g, 30);
         if (clearE == null && r.rate >= 0.9) clearE = e;
-        if (r.rate >= 0.9 && r.avgTurnsOnWin != null && r.avgTurnsOnWin <= 1.3) { fastE = e; break; }
+        if (r.rate >= 0.9 && r.avgDurationMsOnWin != null && r.avgDurationMsOnWin <= 12000) { fastE = e; break; }
       }
       return fastE != null ? fastE : (clearE != null ? 1000 + clearE : 9999);
     };
@@ -583,10 +583,10 @@ export async function advSim(body) {
       // 세공(호박석 스턴) 포함 버전 — 장비·세공 동일 강화도로 묶어 최소 강화도 탐색
       const mkg = (e) => ({ adventurers: ids.map((id, j) => ({ id, equip: eq[j], equipEnh: e, engraved: [{ itemCode: "refined_amber", enhancement: e }] })), potions: pots, skills: {}, difficulty: nightmare });
       let gemClearE = null, gemFastE = null;
-      for (let e = 0; e <= MAXE; e++) { const r = winRate(mkg(e), zid, g, 40); if (gemClearE == null && r.rate >= 0.9) gemClearE = e; if (r.rate >= 0.9 && r.avgTurnsOnWin != null && r.avgTurnsOnWin <= 1.3) { gemFastE = e; break; } }
+      for (let e = 0; e <= MAXE; e++) { const r = winRate(mkg(e), zid, g, 40); if (gemClearE == null && r.rate >= 0.9) gemClearE = e; if (r.rate >= 0.9 && r.avgDurationMsOnWin != null && r.avgDurationMsOnWin <= 12000) { gemFastE = e; break; } }
       gemClearE = gemClearE != null && gemClearE <= MAXE ? gemClearE : null;
       gemFastE = gemFastE != null && gemFastE <= MAXE ? gemFastE : null;
-      return { label: a.label, note: a.note, ids, equip: eq, potions: pots, clearE, fastE, gemClearE, gemFastE, achievable: clearE != null, rate: conf?.rate, avgTurns: conf?.avgTurnsOnWin };
+      return { label: a.label, note: a.note, ids, equip: eq, potions: pots, clearE, fastE, gemClearE, gemFastE, achievable: clearE != null, rate: conf?.rate, avgTurns: conf?.avgTurnsOnWin, avgDurationMs: conf?.avgDurationMsOnWin };
     });
   }
   let recOptions = [];
@@ -666,7 +666,7 @@ export async function advSim(body) {
       setTimeout(() => {
         recOptions = recommendAll(zoneId);
         q("#adv-recnote").innerHTML = `<div class="adv-rec-h">🎯 진행도별 추천 <span class="muted">(편성·장비·포션 시뮬 최적 · ★4=다이아, ★5=존12 해금 · ${nightmare > 0 ? `악몽 ${nightmare}단계` : "일반"})</span></div>
-          <div class="adv-rec-tip">💡 추천 데미지 포션(유성·용암정수·폭발)은 <b>최초 클리어용</b>. 반복 12초는 <b>장비 강화 + 촉진/이끼젤리</b>가 장기적으로 유리해요.</div>` +
+          <div class="adv-rec-tip">💡 추천 데미지 포션(유성·용암정수·폭발)은 <b>최초 클리어용</b>. 반복 모험은 <b>실제 행동 수·포션 소모</b>도 함께 비교하세요.</div>` +
           recOptions.map((o, i) => {
             const pnames = o.ids.map((id, j) => `${g.adventurers[id].name}<span class="muted">(${nm(o.equip[j]).replace(/^다이아 /, "")})</span>`).join(" · ");
             if (!o.achievable) {
@@ -677,8 +677,8 @@ export async function advSim(body) {
               </div>`;
             }
             const turns = Math.round(o.avgTurns);
-            const time = fmtSec(advSec(o.avgTurns));
-            const badge = turns === 1 ? `<span class="adv-rec-fast">⚡ 12초 (1턴)</span>` : `<span class="adv-rec-slow">⏱️ ${time} (${turns}턴)</span>`;
+            const time = fmtSec(advSec(o.avgDurationMs));
+            const badge = o.avgDurationMs <= 12000 ? `<span class="adv-rec-fast">⚡ ${time}</span>` : `<span class="adv-rec-slow">⏱️ ${time} (${turns}턴)</span>`;
             const fastNote = (o.fastE != null && o.fastE > o.clearE) ? ` · <span class="muted">12초는 +${o.fastE}강</span>` : "";
             const potNames = (o.potions || []).map((p) => nm(p.code)).join(" · ");
             const gemLine = (o.gemClearE != null)
@@ -723,19 +723,18 @@ export async function advSim(body) {
     const cls = wr.rate >= 0.8 ? "good" : wr.rate >= 0.4 ? "mid" : "bad";
     const logRows = sample.events.filter((event) => event.text)
       .map((event) => `<div class="adv-log-r"><span class="adv-log-t">${event.turn}T</span> ${esc(event.text)}</div>`).join("");
-    const winAvg = wr.avgTurnsOnWin ? `${wr.avgTurnsOnWin.toFixed(1)}턴 (≈${fmtSec(advSec(wr.avgTurnsOnWin))})` : "-";
+    const winAvg = wr.avgTurnsOnWin ? `${wr.avgTurnsOnWin.toFixed(1)}턴 (≈${fmtSec(advSec(wr.avgDurationMsOnWin))})` : "-";
     const lossInfo = wr.losses > 0
-      ? ` · 패배 ${wr.losses}/${wr.trials} · 패배 시 평균 ${wr.avgTurnsOnLoss.toFixed(1)}턴 (≈${fmtSec(advSec(wr.avgTurnsOnLoss))})`
+      ? ` · 패배 ${wr.losses}/${wr.trials} · 패배 시 평균 ${wr.avgTurnsOnLoss.toFixed(1)}턴 (≈${fmtSec(advSec(wr.avgDurationMsOnLoss))})`
       : " · 패배 없음";
-    const turnDist = Object.entries(wr.winTurnCounts || {}).sort((a, b) => +a[0] - +b[0]);
+    const turnDist = Object.entries(wr.winDurationCounts || {}).sort((a, b) => +a[0] - +b[0]);
     const turnDistMarkup = turnDist.length ? `<div class="adv-turn-dist">
-      <b>승리 턴 분포</b>
-      <div>${turnDist.map(([turn, count]) => `<span><b>${turn}턴</b><small>${fmtSec(advSec(+turn))} · ${(count / wr.wins * 100).toFixed(1)}%</small></span>`).join("")}</div>
+      <b>승리 소요 시간 분포</b>
+      <div>${turnDist.map(([turn, count]) => `<span><b>${fmtSec(advSec(+turn))}</b><small> ${(count / wr.wins * 100).toFixed(1)}%</small></span>`).join("")}</div>
     </div>` : "";
     const combatFlow = renderCombatFlow(sample, {
       allyCount: party.length,
       itemName: nm,
-      secondsForTurn: advSec,
     });
     q("#adv-result").innerHTML = `
       <div class="adv-wr ${cls}">
@@ -743,7 +742,7 @@ export async function advSim(body) {
         <div class="adv-wr-sub">${nightmare > 0 ? `악몽 ${nightmare}단계 · ` : ""}가상 시드 승률 (${wr.wins}/${wr.trials}) · 승리 시 평균 ${winAvg}${lossInfo}</div>
       </div>
       ${turnDistMarkup}
-      <div class="adv-sample ${sample.victory ? "win" : "lose"}">대표 전투: ${sample.victory ? "⚔️ 승리" : "💀 패배"} (${sample.totalTurns}턴 · ⏱️ ${fmtSec(advSec(sample.totalTurns))})</div>
+      <div class="adv-sample ${sample.victory ? "win" : "lose"}">대표 전투: ${sample.victory ? "⚔️ 승리" : "💀 패배"} (${sample.totalActions}행동 · ${sample.totalTurns}턴 · ⏱️ ${fmtSec(advSec(sample.durationMs))})</div>
       ${combatFlow.markup}
       <details class="adv-logbox"><summary>원문 로그 (${sample.events.filter((event) => event.text).length}줄)</summary>
         <div class="adv-log">${logRows}</div></details>`;

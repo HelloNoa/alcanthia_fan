@@ -7,17 +7,17 @@ const unit = (name, hp, skills = []) => ({
 });
 const status = (type, flat) => ({
   op: "status", effectId: `test_${type}`, target: "enemy_all",
-  status: type, flat, duration: 10,
+  status: type, flat, durationActions: 10,
 });
 const lethalHit = {
-  id: "test_hit", name: "상태 부여 후 공격", type: "status", mpCost: 0, cooldown: 3,
+  id: "test_hit", name: "상태 부여 후 공격", type: "status", mpCost: 0, cooldown: 3, immediate: true,
   effects: [status("atk_buff", 10), status("poison", 1), { op: "hp", target: "enemy_all", flat: -100 }],
 };
 
 function runRevival(mode, method) {
   const revivalSkill = {
     id: method, name: "부활 스킬", type: method,
-    coefficient: 1, mpCost: 20, cooldown: 3,
+    coefficient: 1, mpCost: 20, cooldown: 3, immediate: true,
   };
   const data = {
     items: { rejuvenation_potion: { name: "회생포션" } },

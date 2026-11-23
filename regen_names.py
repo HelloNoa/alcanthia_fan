@@ -17,6 +17,7 @@ import json
 import os
 import sys
 import urllib.request
+from urllib.parse import urljoin, urlparse
 
 HOME = "https://game.alcanthia.com/"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "names.json")
@@ -40,7 +41,14 @@ def fetch_bundle():
         sys.exit("최신 번들(index-*.js)을 홈페이지에서 못 찾음")
     url = HOME + m.group(0)
     print("bundle:", url)
-    return urllib.request.urlopen(url, timeout=30).read().decode("utf-8", "replace")
+    source = urllib.request.urlopen(url, timeout=30).read().decode("utf-8", "replace")
+    if 'herbal_tonic:{description:' in source: return source
+    paths = set(re.findall(r'import\("(\./main-[\w-]+\.js)"\)', source))
+    if len(paths) != 1: raise ValueError("Expected one production main module")
+    main_url = urljoin(url, paths.pop())
+    if urlparse(main_url).netloc != urlparse(HOME).netloc: raise ValueError("Unexpected game origin")
+    print("main bundle:", main_url)
+    return urllib.request.urlopen(main_url, timeout=30).read().decode("utf-8", "replace")
 
 
 def match_fwd(s, i):
@@ -156,6 +164,26 @@ def parse_value_object(obj, constants=None):
 
 
 def parse_shop_tables(s):
+    modern = re.search(r'([\w$]+)=\[(?=.{0,120}itemCode:"herb_seed",price:10,sellable:)', s)
+    if modern:
+        entries = split_array_items(extract_delimited_from(s, modern.start(), '['))
+        buy, sell = {}, {}
+        for entry in entries:
+            code = js_field_value(entry, 'itemCode')
+            price = js_number(js_field_value(entry, 'price') or '')
+            if code and not code.startswith('"'):
+                constant = re.search(r'(?<![\w$])' + re.escape(code) + r'="([a-z0-9_]+)"', s)
+                code = json.dumps(constant.group(1)) if constant else None
+            if code and code.startswith('"') and price is not None:
+                code = json.loads(code); buy[code] = price
+                if js_field_value(entry, 'sellable') in ('!0', 'true'): sell[code] = price / 2
+        shop = re.search(r'[\w$]+=\{buy:' + re.escape(modern.group(1)) + r',sell:', s)
+        if not shop: raise ValueError('Shop sell table missing')
+        sell_src = js_field_value(extract_delimited_from(s, shop.start(), '{'), 'sell')
+        for code, price in re.findall(r'\{itemCode:"([a-z0-9_]+)",price:([^,}]+)', sell_src):
+            amount = js_number(price)
+            if amount is not None: sell[code] = amount
+        return buy, sell
     base_var = None
     m = re.search(r"([A-Za-z0-9_$]+)=\[\{itemCode:\"herb_seed\",price:10\}", s)
     if m:
@@ -248,7 +276,7 @@ def parse_recipes_for_values(s):
 def computed_value_tables(s, item_codes):
     base_obj = extract_assignment(s, "dC")
     if not base_obj or "opaque_sediment" not in base_obj:
-        m = re.search(r"([A-Za-z0-9_$]+)=\{opaque_sediment:null,", s)
+        m = re.search(r"([A-Za-z0-9_$]+)=\{(?:opal:null,)?opaque_sediment:null,", s)
         base_obj = extract_delimited_from(s, m.start(), "{") if m else None
     if not base_obj:
         return {}, {}, {}
@@ -598,6 +626,9 @@ def parse_skills(s, stored=None):
         if description is None:
             description = previous.get("description")
         formula = description or previous.get("formula")
+        if skill_id == 'dominion':
+            description = formula = 'Lv1: 최대 2분대 · 추가 분대 자동 출정 기본 마나 20 / Lv2: 최대 3분대 · 추가 분대 기본 마나 20·40'
+
         prereqs = [
             {"id": prereq_id, "level": int(level)}
             for prereq_id, level in re.findall(
@@ -1046,6 +1077,7 @@ def apply_value_tables(s, gd):
     gd["item_values"] = item_values
     set_after(gd, "item_output_values", item_output_values, "item_values")
     gd["sell_price"] = sell_price
+    gd["shop_buy_price"] = parse_shop_tables(s)[0]
     return item_values, item_output_values, sell_price
 
 
@@ -1098,8 +1130,6 @@ def update_gamedata(s):
     else:
         print("skip gamedata skills: 번들에서 스킬 정의를 추출하지 못함")
 
-    gd.setdefault("zones", {}).update(CURRENT_ZONES)
-    gd.setdefault("monsters", {}).update(CURRENT_MONSTERS)
     gd.setdefault("zone_effects", {})["extraction_abyss"] = []
     gd.setdefault("zone_cultivation", {})["extraction_abyss"] = {
         "cultivationItemCode": None,

@@ -101,7 +101,7 @@ for (const code of ["witch_paint_pot"]) {
 }
 
 assert.deepEqual(gameData.dia_shop.witch_paint_pot, { dia: 400, requiredReputation: 20 });
-assert.equal(Object.keys(gameData.dia_shop).length, 16);
+assert.equal(Object.keys(gameData.dia_shop).length, 20);
 assert.equal("dia_cauldron" in gameData.dia_shop, false);
 for (const item of Object.values(gameData.dia_shop)) {
   assert.equal("lv" in item, false);
@@ -208,24 +208,24 @@ for (const code of [
 ]) {
   assert.equal(code in gameData.sell_price, false, `${code} is no longer shop-sellable`);
 }
-assert.equal(gameData.item_values.aquifer_potion, 60);
-assert.equal(gameData.item_output_values.aquifer_potion, 200);
-assert.equal(gameData.item_values.reversion_potion, 550);
-assert.equal(gameData.item_output_values.reversion_potion, 1050);
-assert.equal(gameData.item_values.copper_scrap, 1200);
-assert.equal(gameData.item_output_values.copper_scrap, 1200);
+assert.equal(gameData.item_values.aquifer_potion, 100);
+assert.equal(gameData.item_output_values.aquifer_potion, 120);
+assert.equal(gameData.item_values.reversion_potion, 600);
+assert.equal(gameData.item_output_values.reversion_potion, 4000);
+assert.equal(gameData.item_values.copper_scrap, 2800);
+assert.equal(gameData.item_output_values.copper_scrap, 2800);
 assert.equal(gameData.item_values.nightshade_root, 500);
-assert.equal(gameData.item_output_values.nightshade_root, 1000);
+assert.equal(gameData.item_output_values.nightshade_root, 2500);
 assert.equal("black_sap" in gameData.item_values, false);
 assert.equal(gameData.item_output_values.black_sap, 2000);
-assert.equal(gameData.item_output_values.mana_sprayer, 12325500);
-assert.equal(gameData.item_output_values.cauldron_controller, 3653100);
+assert.equal(gameData.item_output_values.mana_sprayer, 12252600);
+assert.equal(gameData.item_output_values.cauldron_controller, 15665400);
 
 const copperReversionInput = gameData.item_values.copper_scrap * (2 ** 2)
   + gameData.item_values.reversion_potion * (2 ** 2);
 const copperReversionOutput = 2 * gameData.item_output_values.copper_scrap * (3 ** 1);
-assert.equal(copperReversionInput, 7000);
-assert.equal(copperReversionOutput, 7200);
+assert.equal(copperReversionInput, 13600);
+assert.equal(copperReversionOutput, 16800);
 assert.equal(copperReversionInput < copperReversionOutput, true);
 for (const code of ["vine_tendril", "aquifer_potion", "reversion_potion"]) {
   assert.equal(code in gameData.sell_price, false);
@@ -397,7 +397,7 @@ assert.equal(
 );
 assert.equal(
   gameData.skills.telepathy.formula,
-  "Lv1: 지역 메시지 발송 가능 · Lv2: 지역 및 전체 메시지 발송 가능",
+  "지역 메시지 발송 가능",
 );
 assert.equal(gameData.skills.scissors_hand.formula, "터치당 ${e}개 한 번에 수확");
 assert.equal(gameData.skills.unlock_guild.formula, "결사 창설 가능 (결사의 주춧돌 필요)");

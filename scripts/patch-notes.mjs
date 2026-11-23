@@ -25,9 +25,10 @@ function validDate(value) {
 function validateNotes(notes) {
   if (!Array.isArray(notes) || !notes.length || notes.length > 2000) throw new Error("패치내역 목록이 비어 있거나 너무 큽니다.");
   for (const note of notes) {
-    if (!note || Object.keys(note).sort().join() !== "date,fixes,highlights" || !validDate(note.date)) {
+    if (!note || Object.keys(note).filter(key => key !== "links").sort().join() !== "date,fixes,highlights" || !validDate(note.date)) {
       throw new Error(`패치내역 날짜 또는 필드가 올바르지 않습니다: ${note?.date} (${Object.keys(note || {}).join()})`);
     }
+    if (note.links !== undefined) validateLinks(note.links);
     for (const key of ["highlights", "fixes"]) {
       if (!Array.isArray(note[key]) || note[key].length > 500
         || note[key].some((line) => typeof line !== "string" || !line.trim() || line.length > 20000)) {
@@ -35,6 +36,15 @@ function validateNotes(notes) {
       }
     }
     if (!note.highlights.length && !note.fixes.length) throw new Error("내용 없는 패치내역입니다.");
+  }
+}
+
+function validateLinks(links) {
+  if (!Array.isArray(links) || links.length > 20) throw new Error("패치 링크 형식 오류");
+  for (const link of links) {
+    if (!link || Object.keys(link).sort().join() !== "href,label" || typeof link.label !== "string" || !link.label.trim() || link.label.length > 300 || typeof link.href !== "string") throw new Error("패치 링크 형식 오류");
+    const url = new URL(link.href);
+    if (url.protocol !== "https:" || !["alcanthia.com", "www.alcanthia.com", "game.alcanthia.com"].includes(url.hostname) || url.username || url.password) throw new Error("허용되지 않은 패치 링크");
   }
 }
 
@@ -132,7 +142,7 @@ export function extractPatchNotes(bundle) {
     let skipped = false;
     while (peek() !== "}") {
       const key = /^[a-zA-Z]+/.exec(bundle.slice(offset))?.[0];
-      const fields = note.kind === "announcement" ? ["date", "title", "body"] : ["kind", "date", "highlights", "fixes"];
+      const fields = note.kind === "announcement" ? ["date", "title", "body", "links"] : ["kind", "date", "highlights", "fixes", "links"];
       if (!fields.includes(key) || Object.hasOwn(note, key)) throw new Error("알 수 없거나 중복된 패치내역 필드입니다.");
       take(key);
       take(":");
@@ -146,6 +156,21 @@ export function extractPatchNotes(bundle) {
           break;
         }
         if (!["patch", "announcement"].includes(note.kind)) throw new Error("알 수 없는 공지 종류입니다.");
+      } else if (key === "links") {
+        const links = []; take("[");
+        while (peek() !== "]") {
+          if (links.length >= 20) throw new Error("패치 링크가 너무 많습니다.");
+          const link = {}; take("{");
+          while (peek() !== "}") {
+            const field = /^[a-zA-Z]+/.exec(bundle.slice(offset))?.[0];
+            if (!["label", "href"].includes(field) || Object.hasOwn(link, field)) throw new Error("패치 링크 필드 오류");
+            take(field); take(":"); link[field] = string();
+            if (peek() !== "}") take(",");
+          }
+          take("}"); links.push(link);
+          if (peek() !== "]") take(",");
+        }
+        take("]"); validateLinks(links); note.links = links;
       } else if (key === "title" || key === "body") {
         note[key] = string(key === "body");
       } else if (key === "date") {
@@ -170,7 +195,7 @@ export function extractPatchNotes(bundle) {
   }
   take("]");
   validateNotes(notes);
-  return notes.map(({ date, highlights, fixes }) => ({ date, highlights, fixes }))
+  return notes.map(({ date, highlights, fixes, links }) => ({ date, highlights, fixes, ...(links?.length ? { links } : {}) }))
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 

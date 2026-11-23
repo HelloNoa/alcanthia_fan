@@ -25,7 +25,7 @@ export function renderPatchNotesContent(snapshot) {
       <div class="patch-list">
         ${snapshot.notes.map((note, index) => `<details class="patch-note" data-patch-note${index === 0 ? " open" : ""}>
           <summary><time datetime="${escape(note.date)}">${formatDate(note.date)}</time>${index === 0 ? '<span class="patch-badge">최신</span>' : ""}<small>업데이트 ${note.highlights.length} · 수정 ${note.fixes.length}</small></summary>
-          <div class="patch-body">${section("새로운 내용 · 개선", note.highlights)}${section("오류 수정", note.fixes)}</div>
+          <div class="patch-body">${section("새로운 내용 · 개선", note.highlights)}${section("오류 수정", note.fixes)}${(note.links || []).map(link => `<p><a href="${escape(link.href)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a></p>`).join("")}</div>
         </details>`).join("\n        ")}
       </div>
       <p data-patch-empty hidden>검색 결과가 없습니다.</p>

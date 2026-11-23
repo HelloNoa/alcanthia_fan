@@ -1,4 +1,6 @@
 const GEM_LABELS = {
+  opal: "오팔 (ATK·DEF·HP·MP 증가)",
+  pearl: "진주 (세공 성공률 · 전투 효과 없음)",
   refined_amber: "호박석 (공격 시 스턴)",
   refined_fluorite: "형석 (피격 누적 반격)",
   refined_crystal: "수정 (피격 시 MP 환원)",

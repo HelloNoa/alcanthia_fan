@@ -98,7 +98,7 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/red_essence.png" data-fallback-src="https://game.alcanthia.com/assets/potions/red_essence_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>촉진포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>30초</dd></div><div><dt>상점 판매가</dt><dd>30 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 붉은꽃잎</dd></div><div><dt>사용 효과</dt><dd>생산속도 1.5배</dd></div><div><dt>전투 효과</dt><dd>스킬 쿨다운 -Lv + 1턴 (자신)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>30초</dd></div><div><dt>상점 판매가</dt><dd>30 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 붉은꽃잎</dd></div><div><dt>사용 효과</dt><dd>생산속도 1.5배</dd></div><div><dt>전투 효과</dt><dd>스킬 쿨다운 -⌊(Lv + 2) / 2⌋턴 (자신)</dd></div></dl>
         <div class="seo-card-notes"><p>지속형 사용 효과: 기본 10분, 강화 시 지속 시간 증가</p></div>
       </article>
       <article class="seo-card">
@@ -121,7 +121,7 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/poison_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/poison_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>중독포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>30초</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>독꽃잎 + 독꽃잎</dd></div><div><dt>사용 효과</dt><dd>선택 식물에 중독 상태이상 부여</dd></div><div><dt>전투 효과</dt><dd>적 단일 독 65/턴 (4 × (Lv + 1)턴) (적 단일)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>30초</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>독꽃잎 + 독꽃잎</dd></div><div><dt>사용 효과</dt><dd>선택 식물에 중독 상태이상 부여</dd></div><div><dt>전투 효과</dt><dd>적 단일 중독 65/턴 (4 × (Lv + 1)턴, DEF 무시) (적 단일)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/paralysis_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/paralysis_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>마비포션</h2></div>
@@ -194,7 +194,7 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/plague_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/plague_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>역병포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>독꽃잎 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>선택 식물을 인접 1+Lv칸에 강화도 0으로 복제</dd></div><div><dt>전투 효과</dt><dd>적 전체 독 20/턴 (4 × (Lv + 1)턴) (적 전체)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>독꽃잎 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>선택 식물을 주변 8방향의 빈칸으로 최대 1+Lv개 복제 (+0). 복제된 식물에서 이어서 확산하며 울타리에 막힘</dd></div><div><dt>전투 효과</dt><dd>적 전체 중독 20/턴 (4 × (Lv + 1)턴, DEF 무시) (적 전체)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/explosion_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/explosion_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>폭발포션</h2></div>
@@ -202,11 +202,11 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/meteor_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/meteor_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>유성포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>별꽃가루 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>선택 범위에 보유 씨앗 식재</dd></div><div><dt>전투 효과</dt><dd>적 전체 공격 (ATK ×0.5 × (Lv + 1)) (적 전체)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>별꽃가루 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>선택 범위에 보유 씨앗 식재</dd></div><div><dt>전투 효과</dt><dd>적 전체 공격 (ATK ×0.25 × (Lv + 1)) (적 전체)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/lava_essence.png" data-fallback-src="https://game.alcanthia.com/assets/potions/lava_essence_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>용암정수</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>불씨열매 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>토양 비옥화</dd></div><div><dt>전투 효과</dt><dd>강력한 단일 공격 (ATK ×2 × (Lv + 1)) (적 단일)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>불씨열매 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>토양 비옥화</dd></div><div><dt>전투 효과</dt><dd>강력한 단일 공격 (ATK ×1 × (Lv + 1)) (적 단일)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/gale_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/gale_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>돌풍포션</h2></div>
@@ -219,7 +219,7 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/gust_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/gust_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>질풍포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>바람꽃 수분 간격 절반</dd></div><div><dt>전투 효과</dt><dd>아군 전체 쿨다운 -Lv + 1턴 (아군 전체)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>250 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>바람꽃 수분 간격 절반</dd></div><div><dt>전투 효과</dt><dd>아군 전체 쿨다운 -⌊(Lv + 2) / 2⌋턴 (아군 전체)</dd></div></dl>
         <div class="seo-card-notes"><p>지속형 사용 효과: 기본 10분, 강화 시 지속 시간 증가</p></div>
       </article>
       <article class="seo-card">
@@ -229,11 +229,11 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/miasma_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/miasma_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>독안개포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>400 G</dd></div><div><dt>재료 조합</dt><dd>독꽃잎 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>선택 범위 독꽃의 산물 즉시 1회 생성</dd></div><div><dt>전투 효과</dt><dd>적 전체 독 30/턴 (4 × (Lv + 1)턴) (적 전체)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>400 G</dd></div><div><dt>재료 조합</dt><dd>독꽃잎 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>선택 범위 독꽃의 산물 즉시 1회 생성</dd></div><div><dt>전투 효과</dt><dd>적 전체 중독 30/턴 (4 × (Lv + 1)턴, DEF 무시) (적 전체)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/phantom_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/phantom_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>환영포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>300 G</dd></div><div><dt>재료 조합</dt><dd>달빛버섯 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>선택 식물 복제 (강화도 최대 Lv)</dd></div><div><dt>전투 효과</dt><dd>도발 (Lv + 1턴) (적 전체)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>300 G</dd></div><div><dt>재료 조합</dt><dd>달빛버섯 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>선택 식물 주변 8칸 중 빈칸 1곳에 복제 (강화도 최대 Lv). 울타리에 막힘</dd></div><div><dt>전투 효과</dt><dd>적 전체 도발 (Lv + 1턴) (적 전체)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/comet_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/comet_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>혜성포션</h2></div>
@@ -241,7 +241,7 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/heatwave_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/heatwave_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>열풍포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>350 G</dd></div><div><dt>재료 조합</dt><dd>불씨열매 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>토양 사막화</dd></div><div><dt>전투 효과</dt><dd>적 전체 화상 30/턴 (4 × (Lv + 1)턴) (적 전체)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>350 G</dd></div><div><dt>재료 조합</dt><dd>불씨열매 + 바람꽃잎</dd></div><div><dt>사용 효과</dt><dd>토양 사막화</dd></div><div><dt>전투 효과</dt><dd>적 전체 화상 30/턴 (4 × (Lv + 1)턴, 대상 DEF 적용) (적 전체)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/diffusion_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/diffusion_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>확산포션</h2></div>
@@ -249,7 +249,7 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/fire_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/fire_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>화염포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>80 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>다음 단일 직접연성 최종시간 ×.9^(Lv+1).toFixed(2)</dd></div><div><dt>전투 효과</dt><dd>적 화상 40/턴 (4 × (Lv + 1)턴) (적 단일)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>80 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 불씨열매</dd></div><div><dt>사용 효과</dt><dd>다음 단일 직접연성 최종시간 ×.9^(Lv+1).toFixed(2)</dd></div><div><dt>전투 효과</dt><dd>적 단일 화상 40/턴 (4 × (Lv + 1)턴, 대상 DEF 적용) (적 단일)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/afterimage_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/afterimage_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>잔상포션</h2></div>
@@ -273,11 +273,11 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/sunset_glow_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/sunset_glow_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>석양포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>350 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 노을열매</dd></div><div><dt>사용 효과</dt><dd>보유 노을잎을 전부 붉은꽃잎으로 변환</dd></div><div><dt>전투 효과</dt><dd>아군 사망 시 사망자 ATK (Lv + 1) × 25%를 자신에게 버프</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>350 G</dd></div><div><dt>재료 조합</dt><dd>붉은꽃잎 + 노을열매</dd></div><div><dt>사용 효과</dt><dd>보유 노을잎을 전부 붉은꽃잎으로 변환</dd></div><div><dt>전투 효과</dt><dd>쓰러진 아군의 ATK 합계의 (Lv + 1) × 25%만큼 자신의 ATK 증가 (1턴) (자신)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/sunset_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/sunset_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>노을포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>350 G</dd></div><div><dt>재료 조합</dt><dd>노을잎 + 노을열매</dd></div><div><dt>사용 효과</dt><dd>숙성 가능한 산물 1+Lv그루 자동 선택 후 즉시 숙성</dd></div><div><dt>전투 효과</dt><dd>이번 전투에서 사용한 +Lv 이하 포션 중 랜덤 1개 재발동</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>2분</dd></div><div><dt>상점 판매가</dt><dd>350 G</dd></div><div><dt>재료 조합</dt><dd>노을잎 + 노을열매</dd></div><div><dt>사용 효과</dt><dd>선택 식물부터 상하좌우로 이어진 자체 숙성 작물 최대 1+Lv그루 즉시 숙성</dd></div><div><dt>전투 효과</dt><dd>이번 전투에서 사용한 +Lv 이하 포션 중 랜덤 1개 재발동</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/freeze_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/freeze_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>결빙포션</h2></div>
@@ -285,12 +285,12 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/insight_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/insight_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>투시포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>1분</dd></div><div><dt>상점 판매가</dt><dd>190 G</dd></div><div><dt>재료 조합</dt><dd>달빛버섯 + 수정잎</dd></div><div><dt>사용 효과</dt><dd>연성 중 미공개 결과 표시</dd></div><div><dt>전투 효과</dt><dd>1턴 적 DEF 100 × (1 - 0.9^(Lv + 1))% 무시 (자신)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>1분</dd></div><div><dt>상점 판매가</dt><dd>190 G</dd></div><div><dt>재료 조합</dt><dd>달빛버섯 + 수정잎</dd></div><div><dt>사용 효과</dt><dd>연성 중 미공개 결과 표시</dd></div><div><dt>전투 효과</dt><dd>1회 적 DEF 100 × (1 - 0.9^(Lv + 1))% 무시 (자신)</dd></div></dl>
         <div class="seo-card-notes"><p>지속형 사용 효과: 기본 10분, 강화 시 지속 시간 증가</p></div>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/resonance_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/resonance_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>공명포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>400 G</dd></div><div><dt>재료 조합</dt><dd>바람꽃잎 + 수정잎</dd></div><div><dt>사용 효과</dt><dd>선택 셀과 같은 종 식물의 산물 생산 진행 동기화</dd></div><div><dt>전투 효과</dt><dd>1턴 단일 공격 시 대미지의 (Lv + 1) × 10%를 다른 모든 적에게 전파 (자신)</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>400 G</dd></div><div><dt>재료 조합</dt><dd>바람꽃잎 + 수정잎</dd></div><div><dt>사용 효과</dt><dd>선택 셀과 같은 종 식물의 산물 생산 진행 동기화</dd></div><div><dt>전투 효과</dt><dd>1회 단일 공격 시 대미지의 (Lv + 1) × 10%를 다른 모든 적에게 전파 (자신)</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/shatter_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/shatter_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>분쇄포션</h2></div>
@@ -303,7 +303,7 @@
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/encroachment_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/encroachment_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>잠식포션</h2></div>
-        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>800 G</dd></div><div><dt>재료 조합</dt><dd>밤그늘뿌리 + 환영잎</dd></div><div><dt>사용 효과</dt><dd>선택 식물 + 주변 Lv단계 잠식</dd></div><div><dt>전투 효과</dt><dd>DoT 대상에게 남은 DoT 총피해의 (Lv + 1) / 2 × 100% 즉시 피해</dd></div></dl>
+        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>800 G</dd></div><div><dt>재료 조합</dt><dd>밤그늘뿌리 + 환영잎</dd></div><div><dt>사용 효과</dt><dd>선택 식물 + 주변 Lv단계 잠식</dd></div><div><dt>전투 효과</dt><dd>대상의 남은 지속 피해 총량의 (Lv + 1) / 2 × 100%를 즉시 적용</dd></div></dl>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/nightmare_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/nightmare_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>악몽포션</h2></div>
@@ -353,6 +353,10 @@
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/veil_potion.png" data-fallback-src="https://game.alcanthia.com/assets/potions/veil_potion_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>장막포션</h2></div>
         <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>판매 불가</dd></div><div><dt>재료 조합</dt><dd>너울줄기 + 검은 수액</dd></div><div><dt>전투 효과</dt><dd>공격형 포션 직접 피해 Lv + 1회 무효 (자신)</dd></div></dl>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/potions/ghost_candy.png" data-fallback-src="https://game.alcanthia.com/assets/potions/ghost_candy_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>유령 사탕</h2></div>
+        <dl><div><dt>양조 시간</dt><dd>3분</dd></div><div><dt>상점 판매가</dt><dd>판매 불가</dd></div><div><dt>효과</dt><dd>—</dd></div></dl>
       </article>
     </section>
     <p class="seo-empty" data-seo-empty hidden>검색 결과가 없습니다.</p>

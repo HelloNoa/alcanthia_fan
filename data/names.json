@@ -1,5 +1,9 @@
 {
 "plants": {
+"pumpkin": {
+"name": "호박",
+"sprite": "pumpkin"
+},
 "wheat": {
 "name": "밀",
 "sprite": "wheat_plant"
@@ -96,6 +100,8 @@
 "black_thorn_sapling": "검은 가시 묘목",
 "aging_red_flower_seed": "시험용 붉은꽃 씨앗",
 "aging_sunset_bush_seed": "시험용 노을목 씨앗",
+"hollow_pumpkin": "속 빈 호박",
+"smiling_pumpkin": "웃는 호박",
 "herb": "약초",
 "red_flower_leaf": "붉은꽃잎",
 "blue_moss": "푸른이끼",
@@ -111,12 +117,14 @@
 "nightshade_root": "밤그늘뿌리",
 "vine_tendril": "너울줄기",
 "black_sap": "검은 수액",
+"pumpkin_cauldron": "호박 가마솥",
 "rune_cauldron": "룬 가마솥",
 "gold_cauldron": "금 가마솥",
 "dia_cauldron": "다이아 가마솥",
 "silver_cauldron": "은 가마솥",
 "copper_cauldron": "구리 가마솥",
 "old_cauldron": "낡은 가마솥",
+"ghost_candy": "유령 사탕",
 "condensing_flask": "농축 플라스크",
 "herbal_tonic": "힐링포션",
 "growth_potion": "성장포션",
@@ -181,7 +189,7 @@
 "depletion_potion": "고갈포션",
 "backflow_potion": "역류포션",
 "veil_potion": "장막포션",
-"bread_oven": "화덕",
+"garden_contest_ticket": "텃밭 콘테스트 참가권",
 "fairy_lantern": "요정 등불",
 "crystal_fountain": "수정 분수",
 "mana_sprayer": "마력 분사기",
@@ -193,7 +201,6 @@
 "whispering_tea_table": "속삭임 찻상",
 "starlight_garden_trophy": "별빛 정원 트로피",
 "test_tube_planter": "시험관 화분",
-"garden_contest_ticket": "텃밭 콘테스트 참가권",
 "garden_sign": "나무 표지판",
 "pedestal": "전시대",
 "telescope": "망원경",
@@ -213,6 +220,11 @@
 "stone_floor": "석판 바닥재",
 "water_channel": "물길",
 "lava_channel": "용암길",
+"bread_oven": "화덕",
+"pumpkin_pie": "호박 파이",
+"melted_pumpkin_cauldron": "녹은 호박 가마솥",
+"soul_orb": "영혼의 구슬",
+"ghost_ember": "유령불씨",
 "magic_glass": "마법 유리",
 "unnamed_key": "무명의 열쇠",
 "magic_sand": "마법모래",
@@ -229,6 +241,9 @@
 "refined_fluorite": "가공된 형석",
 "refined_amber": "가공된 호박석",
 "refined_crystal": "정제된 수정",
+"refined_onyx": "가공된 오닉스",
+"pearl": "진주",
+"opal": "오팔",
 "restored_tablet": "복원된 석판",
 "wooden_plank": "널빤지",
 "vine_fiber": "덩굴섬유",
@@ -253,7 +268,6 @@
 "extraction_catalyst": "추출 촉매",
 "overheated_onyx": "과열 오닉스",
 "onyx_ore": "오닉스 원석",
-"refined_onyx": "가공된 오닉스",
 "recovery_catalyst": "회복 촉매",
 "earths_grace": "대지의 은총",
 "hungry_wedge": "굶주린 쐐기",
@@ -264,6 +278,7 @@
 "dia_box_5000": "수정 다이아 상자",
 "dia_box_15000": "별빛 다이아 상자",
 "moonlight_candle": "달빛 양초",
+"pumpkin_firework": "호박 폭죽",
 "guardian_censer": "수호의 향로",
 "leyline_stitching_needle": "지맥 봉합침",
 "red_seal": "붉은 인장",
@@ -278,6 +293,12 @@
 "echo_recorder": "잔향 기록계",
 "cauldron_controller": "장인의 석판",
 "condensing_skein": "응축 타래",
+"dia_scepter": "다이아 셉터",
+"dia_plate": "다이아 플레이트",
+"dia_crown": "다이아 크라운",
+"dia_gauntlet": "다이아 건틀릿",
+"dia_veil": "다이아 베일",
+"dia_sword": "다이아 소드",
 "copper_charm": "구리 단검",
 "silver_necklace": "은빛 방패",
 "mana_pendant": "마력 펜던트",
@@ -292,8 +313,6 @@
 "golden_crown": "금빛 왕관",
 "mud_mask": "진흙 가면",
 "beast_horn": "짐승뿔",
-"dia_scepter": "다이아 셉터",
-"dia_plate": "다이아 플레이트",
 "tablet_shield": "석판 방패"
 },
 "skills": {
@@ -341,6 +360,7 @@
 "familiar_ground": "낯익은 터",
 "fog_liberation": "안개 해방",
 "oath_seal": "서약의 인장",
+"dominion": "군림",
 "extra_loot": "까마귀 길잡이",
 "relic_mastery": "유물 숙련",
 "potion_preserve": "차원 교차",
@@ -375,157 +395,189 @@
 "night_sky": "밤하늘",
 "tropical_cove": "열대 해변",
 "autumn": "가을 숲",
+"ghost_party": "유령 파티",
 "harvest_moon_preview": "수확달 축제"
 },
 "skins": {
-"crystal_succulent_opal": "crystal_succulent_opal",
-"dew_root_rose_dew": "dew_root_rose_dew",
-"sunlight_flower_rose_sun": "sunlight_flower_rose_sun",
-"poison_flower_monkshood": "poison_flower_monkshood",
-"moonlight_mushroom_pink_lace": "moonlight_mushroom_pink_lace",
-"blue_moss_frost_pearl": "blue_moss_frost_pearl",
-"star_flower_rose_glass": "star_flower_rose_glass",
-"moonlight_mushroom_lollipop": "moonlight_mushroom_lollipop",
-"red_flower_blue_petal": "red_flower_blue_petal",
-"red_flower_yellow_petal": "red_flower_yellow_petal",
 "herb_golden_petal": "herb_golden_petal",
+"herb_starlit": "herb_starlit",
+"herb_runic": "herb_runic",
+"herb_potted": "herb_potted",
 "herb_pink_sunset": "herb_pink_sunset",
 "herb_summer_mint": "herb_summer_mint",
+"red_flower_blue_petal": "red_flower_blue_petal",
+"red_flower_yellow_petal": "red_flower_yellow_petal",
+"red_flower_starlit": "red_flower_starlit",
+"red_flower_runic": "red_flower_runic",
+"red_flower_planter": "red_flower_planter",
 "red_flower_hibiscus": "red_flower_hibiscus",
 "red_flower_pink_bouquet": "red_flower_pink_bouquet",
 "red_flower_pink_tulip": "red_flower_pink_tulip",
-"red_flower_starlit": "red_flower_starlit",
-"red_flower_runic": "red_flower_runic",
-"herb_starlit": "herb_starlit",
-"herb_runic": "herb_runic",
+"dew_root_ghost_party": "dew_root_ghost_party",
 "dew_root_golden": "dew_root_golden",
-"dew_root_nightfall": "dew_root_nightfall",
-"dew_root_soft": "dew_root_soft",
 "dew_root_starlit": "dew_root_starlit",
 "dew_root_runic": "dew_root_runic",
+"dew_root_rose_dew": "dew_root_rose_dew",
+"dew_root_nightfall": "dew_root_nightfall",
+"dew_root_soft": "dew_root_soft",
 "blue_moss_golden": "blue_moss_golden",
-"blue_moss_nightfall": "blue_moss_nightfall",
-"blue_moss_cotton_candy": "blue_moss_cotton_candy",
 "blue_moss_starlit": "blue_moss_starlit",
 "blue_moss_runic": "blue_moss_runic",
+"blue_moss_cotton_candy": "blue_moss_cotton_candy",
+"blue_moss_nightfall": "blue_moss_nightfall",
+"blue_moss_frost_pearl": "blue_moss_frost_pearl",
 "poison_flower_golden": "poison_flower_golden",
 "poison_flower_starlit": "poison_flower_starlit",
 "poison_flower_runic": "poison_flower_runic",
+"poison_flower_monkshood": "poison_flower_monkshood",
 "poison_flower_red_spider_lily": "poison_flower_red_spider_lily",
+"moonlight_mushroom_ghost_party": "moonlight_mushroom_ghost_party",
 "moonlight_mushroom_golden": "moonlight_mushroom_golden",
 "moonlight_mushroom_starlit": "moonlight_mushroom_starlit",
 "moonlight_mushroom_runic": "moonlight_mushroom_runic",
+"moonlight_mushroom_potted": "moonlight_mushroom_potted",
+"moonlight_mushroom_pink_lace": "moonlight_mushroom_pink_lace",
+"moonlight_mushroom_lollipop": "moonlight_mushroom_lollipop",
 "star_flower_starlit": "star_flower_starlit",
 "star_flower_runic": "star_flower_runic",
+"star_flower_planter": "star_flower_planter",
+"star_flower_rose_glass": "star_flower_rose_glass",
 "fire_vine_golden": "fire_vine_golden",
+"fire_vine_starlit": "fire_vine_starlit",
+"fire_vine_runic": "fire_vine_runic",
 "fire_vine_pink_sunset": "fire_vine_pink_sunset",
 "fire_vine_ember_berry": "fire_vine_ember_berry",
 "fire_vine_hibiscus": "fire_vine_hibiscus",
-"fire_vine_starlit": "fire_vine_starlit",
-"fire_vine_runic": "fire_vine_runic",
-"sprawling_vine_pink_bloom": "sprawling_vine_pink_bloom",
-"sprawling_vine_starlit": "sprawling_vine_starlit",
 "wind_blossom_golden": "wind_blossom_golden",
-"wind_blossom_spiral_bloom": "wind_blossom_spiral_bloom",
 "wind_blossom_starlit": "wind_blossom_starlit",
 "wind_blossom_runic": "wind_blossom_runic",
+"wind_blossom_spiral_bloom": "wind_blossom_spiral_bloom",
 "sunlight_flower_starlit": "sunlight_flower_starlit",
-"sunlight_flower_tropical_sun": "sunlight_flower_tropical_sun",
 "sunlight_flower_runic": "sunlight_flower_runic",
+"sunlight_flower_tropical_sun": "sunlight_flower_tropical_sun",
+"sunlight_flower_rose_sun": "sunlight_flower_rose_sun",
 "illusion_fern_golden": "illusion_fern_golden",
-"illusion_fern_pink_feather": "illusion_fern_pink_feather",
 "illusion_fern_starlit": "illusion_fern_starlit",
 "illusion_fern_runic": "illusion_fern_runic",
+"illusion_fern_pink_feather": "illusion_fern_pink_feather",
 "sunset_bush_golden": "sunset_bush_golden",
 "sunset_bush_starlit": "sunset_bush_starlit",
 "sunset_bush_runic": "sunset_bush_runic",
 "sunset_bush_strawberry": "sunset_bush_strawberry",
 "crystal_succulent_golden": "crystal_succulent_golden",
-"crystal_succulent_pink_sunset": "crystal_succulent_pink_sunset",
 "crystal_succulent_starlit": "crystal_succulent_starlit",
 "crystal_succulent_runic": "crystal_succulent_runic",
+"crystal_succulent_pink_sunset": "crystal_succulent_pink_sunset",
+"crystal_succulent_opal": "crystal_succulent_opal",
 "nightshade_sprout_starlit": "nightshade_sprout_starlit",
 "nightshade_sprout_runic": "nightshade_sprout_runic",
-"red_flower_planter": "red_flower_planter",
-"star_flower_planter": "star_flower_planter",
-"herb_potted": "herb_potted",
-"moonlight_mushroom_potted": "moonlight_mushroom_potted"
+"nightshade_sprout_bat_leaf": "nightshade_sprout_bat_leaf",
+"sprawling_vine_starlit": "sprawling_vine_starlit",
+"sprawling_vine_pink_bloom": "sprawling_vine_pink_bloom"
 },
 "skinNames": {
-"crystal_succulent_opal": "오팔 수정다육",
-"dew_root_rose_dew": "분홍 이슬뿌리",
-"sunlight_flower_rose_sun": "분홍 햇살꽃",
-"poison_flower_monkshood": "투구꽃 독꽃",
-"moonlight_mushroom_pink_lace": "분홍 레이스 달빛버섯",
-"blue_moss_frost_pearl": "진주빛 푸른이끼",
-"star_flower_rose_glass": "분홍 유리 별꽃",
-"moonlight_mushroom_lollipop": "롤리팝 달빛버섯",
-"red_flower_blue_petal": "푸른잎 붉은꽃",
-"red_flower_yellow_petal": "노란잎 붉은꽃",
 "herb_golden_petal": "황금약초",
+"herb_starlit": "별이 깃든 약초",
+"herb_runic": "마력이 깃든 약초",
+"herb_potted": "약초 화분",
 "herb_pink_sunset": "분홍노을 약초",
 "herb_summer_mint": "여름민트 약초",
+"red_flower_blue_petal": "푸른잎 붉은꽃",
+"red_flower_yellow_petal": "노란잎 붉은꽃",
+"red_flower_starlit": "별이 깃든 붉은꽃",
+"red_flower_runic": "마력이 깃든 붉은꽃",
+"red_flower_planter": "붉은꽃 화단",
 "red_flower_hibiscus": "히비스커스 붉은꽃",
 "red_flower_pink_bouquet": "분홍꽃다발 붉은꽃",
 "red_flower_pink_tulip": "분홍튤립 붉은꽃",
-"red_flower_starlit": "별이 깃든 붉은꽃",
-"red_flower_runic": "마력이 깃든 붉은꽃",
-"herb_starlit": "별이 깃든 약초",
-"herb_runic": "마력이 깃든 약초",
+"dew_root_ghost_party": "유령방울 이슬뿌리",
 "dew_root_golden": "황금이슬뿌리",
-"dew_root_nightfall": "밤빛 이슬뿌리",
-"dew_root_soft": "이슬잎 이슬뿌리",
 "dew_root_starlit": "별이 깃든 이슬뿌리",
 "dew_root_runic": "마력이 깃든 이슬뿌리",
+"dew_root_rose_dew": "분홍 이슬뿌리",
+"dew_root_nightfall": "밤빛 이슬뿌리",
+"dew_root_soft": "이슬잎 이슬뿌리",
 "blue_moss_golden": "황금푸른이끼",
-"blue_moss_nightfall": "밤빛 푸른이끼",
-"blue_moss_cotton_candy": "솜사탕 푸른이끼",
 "blue_moss_starlit": "별이 깃든 푸른이끼",
 "blue_moss_runic": "마력이 깃든 푸른이끼",
+"blue_moss_cotton_candy": "솜사탕 푸른이끼",
+"blue_moss_nightfall": "밤빛 푸른이끼",
+"blue_moss_frost_pearl": "진주빛 푸른이끼",
 "poison_flower_golden": "황금독꽃",
 "poison_flower_starlit": "별이 깃든 독꽃",
 "poison_flower_runic": "마력이 깃든 독꽃",
+"poison_flower_monkshood": "투구꽃 독꽃",
 "poison_flower_red_spider_lily": "피안화 독꽃",
+"moonlight_mushroom_ghost_party": "꼬마 유령 달빛버섯",
 "moonlight_mushroom_golden": "황금달빛버섯",
 "moonlight_mushroom_starlit": "별이 깃든 달빛버섯",
 "moonlight_mushroom_runic": "마력이 깃든 달빛버섯",
+"moonlight_mushroom_potted": "달빛버섯 화분",
+"moonlight_mushroom_pink_lace": "분홍 레이스 달빛버섯",
+"moonlight_mushroom_lollipop": "롤리팝 달빛버섯",
 "star_flower_starlit": "별이 깃든 별꽃",
 "star_flower_runic": "마력이 깃든 별꽃",
+"star_flower_planter": "별꽃 화단",
+"star_flower_rose_glass": "분홍 유리 별꽃",
 "fire_vine_golden": "황금불씨덩굴",
+"fire_vine_starlit": "별이 깃든 불씨덩굴",
+"fire_vine_runic": "마력이 깃든 불씨덩굴",
 "fire_vine_pink_sunset": "분홍노을 불씨덩굴",
 "fire_vine_ember_berry": "열매 불씨덩굴",
 "fire_vine_hibiscus": "히비스커스 불씨덩굴",
-"fire_vine_starlit": "별이 깃든 불씨덩굴",
-"fire_vine_runic": "마력이 깃든 불씨덩굴",
-"sprawling_vine_pink_bloom": "꽃물결 너울덩굴",
-"sprawling_vine_starlit": "별이 깃든 너울덩굴",
 "wind_blossom_golden": "황금바람꽃",
-"wind_blossom_spiral_bloom": "바람날개 바람꽃",
 "wind_blossom_starlit": "별이 깃든 바람꽃",
 "wind_blossom_runic": "마력이 깃든 바람꽃",
+"wind_blossom_spiral_bloom": "바람날개 바람꽃",
 "sunlight_flower_starlit": "별이 깃든 햇살꽃",
-"sunlight_flower_tropical_sun": "열대태양 햇살꽃",
 "sunlight_flower_runic": "마력이 깃든 햇살꽃",
+"sunlight_flower_tropical_sun": "열대태양 햇살꽃",
+"sunlight_flower_rose_sun": "분홍 햇살꽃",
 "illusion_fern_golden": "황금환영고사리",
-"illusion_fern_pink_feather": "분홍깃 환영고사리",
 "illusion_fern_starlit": "별이 깃든 환영고사리",
 "illusion_fern_runic": "마력이 깃든 환영고사리",
+"illusion_fern_pink_feather": "분홍깃 환영고사리",
 "sunset_bush_golden": "황금노을목",
 "sunset_bush_starlit": "별이 깃든 노을목",
 "sunset_bush_runic": "마력이 깃든 노을목",
 "sunset_bush_strawberry": "딸기열매 노을목",
 "crystal_succulent_golden": "황금수정다육",
-"crystal_succulent_pink_sunset": "분홍노을 수정다육",
 "crystal_succulent_starlit": "별이 깃든 수정다육",
 "crystal_succulent_runic": "마력이 깃든 수정다육",
+"crystal_succulent_pink_sunset": "분홍노을 수정다육",
+"crystal_succulent_opal": "오팔 수정다육",
 "nightshade_sprout_starlit": "별이 깃든 밤그늘싹",
 "nightshade_sprout_runic": "마력이 깃든 밤그늘싹",
-"red_flower_planter": "붉은꽃 화단",
-"star_flower_planter": "별꽃 화단",
-"herb_potted": "약초 화분",
-"moonlight_mushroom_potted": "달빛버섯 화분"
+"nightshade_sprout_bat_leaf": "박쥐잎 밤그늘싹",
+"sprawling_vine_starlit": "별이 깃든 너울덩굴",
+"sprawling_vine_pink_bloom": "꽃물결 너울덩굴"
 },
 "itemVariantSprites": {
+"halloween_pie_reward": "working_shelf_ghost_party",
+"halloween_cauldron_reward": "star_music_box_ghost_party",
+"star_music_box:marble_harp": "star_music_box_marble_harp",
+"harvest_moon_lantern": "harvest_moon_lantern",
+"fairy_lantern:acorn": "fairy_lantern_acorn",
+"fairy_lantern:crystal_flower": "fairy_lantern_crystal_flower",
+"crystal_fountain:whale": "crystal_fountain_whale",
+"crystal_fountain:garden_stone": "crystal_fountain_garden_stone",
+"mana_sprayer:heart_perfume": "mana_sprayer_heart_perfume",
+"mana_sprayer:bee": "mana_sprayer_bee",
+"mana_sprayer:cherub": "mana_sprayer_cherub",
+"harvest_goddess_statue": "harvest_goddess_statue",
+"witch_scarecrow:fearstalk": "witch_scarecrow_fearstalk",
+"witch_scarecrow:parasol": "witch_scarecrow_parasol",
+"witch_scarecrow:pink_lace_parasol": "witch_scarecrow_pink_lace_parasol",
+"warding_stone:ghost_party": "warding_stone_ghost_party",
+"warding_stone:beacon": "warding_stone_beacon",
+"warding_stone:watchtower": "warding_stone_watchtower",
+"farmers_baton:ghost_party": "farmers_baton_ghost_party",
+"whispering_tea_table:rose": "whispering_tea_table_rose",
+"whispering_tea_table:traditional": "whispering_tea_table_traditional",
+"pedestal:sunbed": "equipment_pedestal_sunbed",
+"pedestal:swim_ring": "equipment_pedestal_swim_ring",
+"halloween_firework_reward": "telescope_ghost_party",
+"telescope:pink_heart": "telescope_pink_heart",
 "merchant_stall:moonlit": "merchant_stall_moonlit",
 "merchant_stall:mushroom": "merchant_stall_mushroom",
 "merchant_stall:pearl": "merchant_stall_pearl",
@@ -533,57 +585,11 @@
 "merchant_stall:cauldron": "merchant_stall_cauldron",
 "merchant_stall:mine": "merchant_stall_mine",
 "merchant_stall:lemonade": "merchant_stall_lemonade",
-"harvest_bread_basket": "bread_basket",
-"harvest_goddess_statue": "harvest_goddess_statue",
-"harvest_moon_lantern": "harvest_moon_lantern",
-"harvest_brazier": "harvest_brazier",
-"root_barrier:white_iron_blossom": "root_barrier_white_iron_blossom",
-"crystal_fountain:whale": "crystal_fountain_whale",
-"warding_stone:beacon": "warding_stone_beacon",
-"mana_sprayer:heart_perfume": "mana_sprayer_heart_perfume",
-"fairy_lantern:acorn": "fairy_lantern_acorn",
-"fairy_lantern:crystal_flower": "fairy_lantern_crystal_flower",
-"witch_scarecrow:fearstalk": "witch_scarecrow_fearstalk",
-"witch_scarecrow:parasol": "witch_scarecrow_parasol",
-"witch_scarecrow:pink_lace_parasol": "witch_scarecrow_pink_lace_parasol",
+"merchant_stall:marble_temple": "merchant_stall_marble_temple",
 "working_shelf:study_desk": "working_shelf_study_desk",
 "working_shelf:pink_vanity": "working_shelf_pink_vanity",
-"whispering_tea_table:rose": "whispering_tea_table_rose",
-"pedestal:sunbed": "equipment_pedestal_sunbed",
-"pedestal:swim_ring": "equipment_pedestal_swim_ring",
-"telescope:pink_heart": "telescope_pink_heart",
-"stone_floor:cobblestone": "stone_floor_cobblestone",
-"stone_floor:grass": "stone_floor_grass",
-"stone_floor:grass_stone": "stone_floor_grass_stone",
-"stone_floor:wooden_deck": "stone_floor_wooden_deck",
-"flower_trellis_arch:iron": "flower_trellis_arch_iron",
-"flower_trellis_arch:stone": "flower_trellis_arch_stone",
-"flower_trellis_arch:temple": "flower_trellis_arch_temple",
-"flower_trellis_arch:white_iron": "flower_trellis_arch_white_iron",
-"flower_trellis_arch:pink_heart": "flower_trellis_arch_pink_heart",
-"flower_trellis_arch:nightfall": "flower_trellis_arch_nightfall",
-"flower_trellis_arch:fireplace_brick": "flower_trellis_arch_fireplace_brick",
-"rustic_fence:stone_pillar": "rustic_fence_stone_pillar",
-"rustic_fence:stone_wall": "rustic_fence_stone_wall",
-"rustic_fence:iron": "rustic_fence_iron",
-"rustic_fence:rose_vine": "rustic_fence_rose_vine",
-"rustic_fence:white_iron": "rustic_fence_white_iron",
-"rustic_fence:pink_heart": "rustic_fence_pink_heart",
-"rustic_fence:nightfall": "rustic_fence_nightfall",
-"rustic_fence:fireplace_brick": "rustic_fence_fireplace_brick",
-"warding_stone:watchtower": "warding_stone_watchtower",
-"root_barrier:swamp_thicket": "root_barrier_swamp_bush",
-"stone_floor:flower_meadow": "stone_floor_flower_meadow",
-"stone_floor:tilled_soil": "stone_floor_tilled_soil",
-"water_channel:edge_upper_left": "water_channel_edge_upper_left",
-"water_channel:edge_upper_right": "water_channel_edge_upper_right",
-"water_channel:edge_lower_left": "water_channel_edge_lower_left",
-"water_channel:edge_lower_right": "water_channel_edge_lower_right",
-"lava_channel:upper_left": "lava_channel_upper_left",
-"lava_channel:upper_right": "lava_channel_upper_right",
-"lava_channel:lower_left": "lava_channel_lower_left",
-"lava_channel:lower_right": "lava_channel_lower_right",
-"crystal_fountain:garden_stone": "crystal_fountain_garden_stone",
+"hourglass:crystal_orb": "hourglass_crystal_orb",
+"hourglass:marble_armillary": "hourglass_marble_armillary",
 "storage_chest:sword": "storage_chest_sword",
 "storage_chest:grass": "storage_chest_grass",
 "storage_chest:star": "storage_chest_star",
@@ -592,11 +598,174 @@
 "storage_chest:rune": "storage_chest_rune",
 "storage_chest:travel_bag": "storage_chest_travel_bag",
 "storage_chest:picnic": "storage_chest_picnic",
-"hourglass:crystal_orb": "hourglass_crystal_orb",
+"storage_chest:moon_jar": "storage_chest_moon_jar",
+"halloween_candy_reward": "levitation_chest_ghost_party",
+"harvest_bread_basket": "bread_basket",
+"harvest_brazier": "harvest_brazier",
+"compost_bin:leaf_cart": "compost_bin_leaf_cart",
 "town_teleporter:broom": "town_teleporter_broom",
-"town_teleporter:cottage_well": "town_teleporter_cottage"
+"town_teleporter:cottage_well": "town_teleporter_cottage",
+"flower_trellis_arch:stone": "flower_trellis_arch_stone",
+"flower_trellis_arch:iron": "flower_trellis_arch_iron",
+"flower_trellis_arch:temple": "flower_trellis_arch_temple",
+"flower_trellis_arch:white_iron": "flower_trellis_arch_white_iron",
+"flower_trellis_arch:pink_heart": "flower_trellis_arch_pink_heart",
+"flower_trellis_arch:nightfall": "flower_trellis_arch_nightfall",
+"flower_trellis_arch:fireplace_brick": "flower_trellis_arch_fireplace_brick",
+"flower_trellis_arch:giwa": "flower_trellis_arch_giwa",
+"flower_trellis_arch:santorini": "flower_trellis_arch_santorini",
+"rustic_fence:rose_vine": "rustic_fence_rose_vine",
+"rustic_fence:stone_wall": "rustic_fence_stone_wall",
+"rustic_fence:iron": "rustic_fence_iron",
+"rustic_fence:stone_pillar": "rustic_fence_stone_pillar",
+"rustic_fence:white_iron": "rustic_fence_white_iron",
+"rustic_fence:pink_heart": "rustic_fence_pink_heart",
+"rustic_fence:nightfall": "rustic_fence_nightfall",
+"rustic_fence:fireplace_brick": "rustic_fence_fireplace_brick",
+"rustic_fence:giwa": "rustic_fence_giwa",
+"rustic_fence:santorini": "rustic_fence_santorini",
+"root_barrier:swamp_thicket": "root_barrier_swamp_bush",
+"root_barrier:white_iron_blossom": "root_barrier_white_iron_blossom",
+"root_barrier:santorini": "root_barrier_santorini",
+"stone_floor:cobblestone": "stone_floor_cobblestone",
+"stone_floor:grass": "stone_floor_grass",
+"stone_floor:grass_stone": "stone_floor_grass_stone",
+"stone_floor:wooden_deck": "stone_floor_wooden_deck",
+"stone_floor:flower_meadow": "stone_floor_flower_meadow",
+"stone_floor:tilled_soil": "stone_floor_tilled_soil",
+"water_channel:edge_upper": "water_channel_edge_upper_left",
+"water_channel:edge_lower": "water_channel_edge_lower_left",
+"water_channel:creek": "water_channel_creek",
+"lava_channel:upper": "lava_channel_upper_left",
+"lava_channel:lower": "lava_channel_lower_left",
+"lava_channel:lava_field": "lava_channel_lava_field"
 },
 "itemVariants": {
+"halloween_pie_reward": {
+"itemCode": "working_shelf",
+"name": "꼬마 유령 작업 선반",
+"sprite": "working_shelf_ghost_party"
+},
+"halloween_cauldron_reward": {
+"itemCode": "star_music_box",
+"name": "꼬마 유령 오르골",
+"sprite": "star_music_box_ghost_party"
+},
+"star_music_box:marble_harp": {
+"itemCode": "star_music_box",
+"name": "대리석 하프 오르골",
+"sprite": "star_music_box_marble_harp"
+},
+"harvest_moon_lantern": {
+"itemCode": "fairy_lantern",
+"name": "수확달 등불",
+"sprite": "harvest_moon_lantern"
+},
+"fairy_lantern:acorn": {
+"itemCode": "fairy_lantern",
+"name": "도토리등불",
+"sprite": "fairy_lantern_acorn"
+},
+"fairy_lantern:crystal_flower": {
+"itemCode": "fairy_lantern",
+"name": "수정꽃 등불",
+"sprite": "fairy_lantern_crystal_flower"
+},
+"crystal_fountain:whale": {
+"itemCode": "crystal_fountain",
+"name": "고래 분수",
+"sprite": "crystal_fountain_whale"
+},
+"crystal_fountain:garden_stone": {
+"itemCode": "crystal_fountain",
+"name": "석조 분수",
+"sprite": "crystal_fountain_garden_stone"
+},
+"mana_sprayer:heart_perfume": {
+"itemCode": "mana_sprayer",
+"name": "하트 향수 마력분사기",
+"sprite": "mana_sprayer_heart_perfume"
+},
+"mana_sprayer:bee": {
+"itemCode": "mana_sprayer",
+"name": "꿀벌 마력분사기",
+"sprite": "mana_sprayer_bee"
+},
+"mana_sprayer:cherub": {
+"itemCode": "mana_sprayer",
+"name": "아기 천사 마력분사기",
+"sprite": "mana_sprayer_cherub"
+},
+"harvest_goddess_statue": {
+"itemCode": "witch_scarecrow",
+"name": "풍요의 여신상",
+"sprite": "harvest_goddess_statue"
+},
+"witch_scarecrow:fearstalk": {
+"itemCode": "witch_scarecrow",
+"name": "공포 허수아비",
+"sprite": "witch_scarecrow_fearstalk"
+},
+"witch_scarecrow:parasol": {
+"itemCode": "witch_scarecrow",
+"name": "비치 파라솔",
+"sprite": "witch_scarecrow_parasol"
+},
+"witch_scarecrow:pink_lace_parasol": {
+"itemCode": "witch_scarecrow",
+"name": "핑크 레이스 양산",
+"sprite": "witch_scarecrow_pink_lace_parasol"
+},
+"warding_stone:ghost_party": {
+"itemCode": "warding_stone",
+"name": "유령불 경계석",
+"sprite": "warding_stone_ghost_party"
+},
+"warding_stone:beacon": {
+"itemCode": "warding_stone",
+"name": "봉화대 경계석",
+"sprite": "warding_stone_beacon"
+},
+"warding_stone:watchtower": {
+"itemCode": "warding_stone",
+"name": "작은 감시탑",
+"sprite": "warding_stone_watchtower"
+},
+"farmers_baton:ghost_party": {
+"itemCode": "farmers_baton",
+"name": "꼬마 유령 지휘대",
+"sprite": "farmers_baton_ghost_party"
+},
+"whispering_tea_table:rose": {
+"itemCode": "whispering_tea_table",
+"name": "장미 찻상",
+"sprite": "whispering_tea_table_rose"
+},
+"whispering_tea_table:traditional": {
+"itemCode": "whispering_tea_table",
+"name": "전통 소반 찻상",
+"sprite": "whispering_tea_table_traditional"
+},
+"pedestal:sunbed": {
+"itemCode": "pedestal",
+"name": "선베드",
+"sprite": "equipment_pedestal_sunbed"
+},
+"pedestal:swim_ring": {
+"itemCode": "pedestal",
+"name": "물놀이 튜브",
+"sprite": "equipment_pedestal_swim_ring"
+},
+"halloween_firework_reward": {
+"itemCode": "telescope",
+"name": "꼬마 유령 망원경",
+"sprite": "telescope_ghost_party"
+},
+"telescope:pink_heart": {
+"itemCode": "telescope",
+"name": "사랑빛 망원경",
+"sprite": "telescope_pink_heart"
+},
 "merchant_stall:moonlit": {
 "itemCode": "merchant_stall",
 "name": "달빛 점술 가판대",
@@ -632,70 +801,10 @@
 "name": "레모네이드 가판대",
 "sprite": "merchant_stall_lemonade"
 },
-"harvest_bread_basket": {
-"itemCode": "levitation_chest",
-"name": "빵 바구니",
-"sprite": "bread_basket"
-},
-"harvest_goddess_statue": {
-"itemCode": "witch_scarecrow",
-"name": "풍요의 여신상",
-"sprite": "harvest_goddess_statue"
-},
-"harvest_moon_lantern": {
-"itemCode": "fairy_lantern",
-"name": "수확달 등불",
-"sprite": "harvest_moon_lantern"
-},
-"harvest_brazier": {
-"itemCode": "campfire",
-"name": "수확제 화로",
-"sprite": "harvest_brazier"
-},
-"root_barrier:white_iron_blossom": {
-"itemCode": "root_barrier",
-"name": "흰 철제 꽃덩굴 울타리",
-"sprite": "root_barrier_white_iron_blossom"
-},
-"crystal_fountain:whale": {
-"itemCode": "crystal_fountain",
-"name": "고래 분수",
-"sprite": "crystal_fountain_whale"
-},
-"warding_stone:beacon": {
-"itemCode": "warding_stone",
-"name": "봉화대 경계석",
-"sprite": "warding_stone_beacon"
-},
-"mana_sprayer:heart_perfume": {
-"itemCode": "mana_sprayer",
-"name": "하트 향수 마력분사기",
-"sprite": "mana_sprayer_heart_perfume"
-},
-"fairy_lantern:acorn": {
-"itemCode": "fairy_lantern",
-"name": "도토리등불",
-"sprite": "fairy_lantern_acorn"
-},
-"fairy_lantern:crystal_flower": {
-"itemCode": "fairy_lantern",
-"name": "수정꽃 등불",
-"sprite": "fairy_lantern_crystal_flower"
-},
-"witch_scarecrow:fearstalk": {
-"itemCode": "witch_scarecrow",
-"name": "공포 허수아비",
-"sprite": "witch_scarecrow_fearstalk"
-},
-"witch_scarecrow:parasol": {
-"itemCode": "witch_scarecrow",
-"name": "비치 파라솔",
-"sprite": "witch_scarecrow_parasol"
-},
-"witch_scarecrow:pink_lace_parasol": {
-"itemCode": "witch_scarecrow",
-"name": "핑크 레이스 양산",
-"sprite": "witch_scarecrow_pink_lace_parasol"
+"merchant_stall:marble_temple": {
+"itemCode": "merchant_stall",
+"name": "신전 대리석 가판대",
+"sprite": "merchant_stall_marble_temple"
 },
 "working_shelf:study_desk": {
 "itemCode": "working_shelf",
@@ -707,185 +816,15 @@
 "name": "분홍 화장대",
 "sprite": "working_shelf_pink_vanity"
 },
-"whispering_tea_table:rose": {
-"itemCode": "whispering_tea_table",
-"name": "장미 찻상",
-"sprite": "whispering_tea_table_rose"
+"hourglass:crystal_orb": {
+"itemCode": "hourglass",
+"name": "마력 수정구",
+"sprite": "hourglass_crystal_orb"
 },
-"pedestal:sunbed": {
-"itemCode": "pedestal",
-"name": "선베드",
-"sprite": "equipment_pedestal_sunbed"
-},
-"pedestal:swim_ring": {
-"itemCode": "pedestal",
-"name": "물놀이 튜브",
-"sprite": "equipment_pedestal_swim_ring"
-},
-"telescope:pink_heart": {
-"itemCode": "telescope",
-"name": "사랑빛 망원경",
-"sprite": "telescope_pink_heart"
-},
-"stone_floor:cobblestone": {
-"itemCode": "stone_floor",
-"name": "조약돌",
-"sprite": "stone_floor_cobblestone"
-},
-"stone_floor:grass": {
-"itemCode": "stone_floor",
-"name": "잔디",
-"sprite": "stone_floor_grass"
-},
-"stone_floor:grass_stone": {
-"itemCode": "stone_floor",
-"name": "잔디 석판",
-"sprite": "stone_floor_grass_stone"
-},
-"stone_floor:wooden_deck": {
-"itemCode": "stone_floor",
-"name": "나무 데크",
-"sprite": "stone_floor_wooden_deck"
-},
-"flower_trellis_arch:iron": {
-"itemCode": "flower_trellis_arch",
-"name": "철제 아치",
-"sprite": "flower_trellis_arch_iron"
-},
-"flower_trellis_arch:stone": {
-"itemCode": "flower_trellis_arch",
-"name": "돌 아치",
-"sprite": "flower_trellis_arch_stone"
-},
-"flower_trellis_arch:temple": {
-"itemCode": "flower_trellis_arch",
-"name": "신전 아치",
-"sprite": "flower_trellis_arch_temple"
-},
-"flower_trellis_arch:white_iron": {
-"itemCode": "flower_trellis_arch",
-"name": "하얀 철제 아치",
-"sprite": "flower_trellis_arch_white_iron"
-},
-"flower_trellis_arch:pink_heart": {
-"itemCode": "flower_trellis_arch",
-"name": "핑크하트 철제 아치",
-"sprite": "flower_trellis_arch_pink_heart"
-},
-"flower_trellis_arch:nightfall": {
-"itemCode": "flower_trellis_arch",
-"name": "밤빛 현무암 아치",
-"sprite": "flower_trellis_arch_nightfall"
-},
-"flower_trellis_arch:fireplace_brick": {
-"itemCode": "flower_trellis_arch",
-"name": "벽난로 벽돌 아치",
-"sprite": "flower_trellis_arch_fireplace_brick"
-},
-"rustic_fence:stone_pillar": {
-"itemCode": "rustic_fence",
-"name": "신전 돌울타리",
-"sprite": "rustic_fence_stone_pillar"
-},
-"rustic_fence:stone_wall": {
-"itemCode": "rustic_fence",
-"name": "돌벽",
-"sprite": "rustic_fence_stone_wall"
-},
-"rustic_fence:iron": {
-"itemCode": "rustic_fence",
-"name": "철제 울타리",
-"sprite": "rustic_fence_iron"
-},
-"rustic_fence:rose_vine": {
-"itemCode": "rustic_fence",
-"name": "꽃덩굴 울타리",
-"sprite": "rustic_fence_rose_vine"
-},
-"rustic_fence:white_iron": {
-"itemCode": "rustic_fence",
-"name": "하얀 철제 울타리",
-"sprite": "rustic_fence_white_iron"
-},
-"rustic_fence:pink_heart": {
-"itemCode": "rustic_fence",
-"name": "핑크하트 철제 울타리",
-"sprite": "rustic_fence_pink_heart"
-},
-"rustic_fence:nightfall": {
-"itemCode": "rustic_fence",
-"name": "밤빛 현무암 돌벽",
-"sprite": "rustic_fence_nightfall"
-},
-"rustic_fence:fireplace_brick": {
-"itemCode": "rustic_fence",
-"name": "벽난로 벽돌",
-"sprite": "rustic_fence_fireplace_brick"
-},
-"warding_stone:watchtower": {
-"itemCode": "warding_stone",
-"name": "작은 감시탑",
-"sprite": "warding_stone_watchtower"
-},
-"root_barrier:swamp_thicket": {
-"itemCode": "root_barrier",
-"name": "늪지 덤불",
-"sprite": "root_barrier_swamp_bush"
-},
-"stone_floor:flower_meadow": {
-"itemCode": "stone_floor",
-"name": "꽃잔디",
-"sprite": "stone_floor_flower_meadow"
-},
-"stone_floor:tilled_soil": {
-"itemCode": "stone_floor",
-"name": "갈아엎은 흙",
-"sprite": "stone_floor_tilled_soil"
-},
-"water_channel:edge_upper_left": {
-"itemCode": "water_channel",
-"name": "좌상 물결",
-"sprite": "water_channel_edge_upper_left"
-},
-"water_channel:edge_upper_right": {
-"itemCode": "water_channel",
-"name": "우상 물결",
-"sprite": "water_channel_edge_upper_right"
-},
-"water_channel:edge_lower_left": {
-"itemCode": "water_channel",
-"name": "좌하 물결",
-"sprite": "water_channel_edge_lower_left"
-},
-"water_channel:edge_lower_right": {
-"itemCode": "water_channel",
-"name": "우하 물결",
-"sprite": "water_channel_edge_lower_right"
-},
-"lava_channel:upper_left": {
-"itemCode": "lava_channel",
-"name": "좌상 용암길",
-"sprite": "lava_channel_upper_left"
-},
-"lava_channel:upper_right": {
-"itemCode": "lava_channel",
-"name": "우상 용암길",
-"sprite": "lava_channel_upper_right"
-},
-"lava_channel:lower_left": {
-"itemCode": "lava_channel",
-"name": "좌하 용암길",
-"sprite": "lava_channel_lower_left"
-},
-"lava_channel:lower_right": {
-"itemCode": "lava_channel",
-"name": "우하 용암길",
-"sprite": "lava_channel_lower_right"
-},
-"crystal_fountain:garden_stone": {
-"itemCode": "crystal_fountain",
-"name": "석조 분수",
-"sprite": "crystal_fountain_garden_stone"
+"hourglass:marble_armillary": {
+"itemCode": "hourglass",
+"name": "대리석 천구의",
+"sprite": "hourglass_marble_armillary"
 },
 "storage_chest:sword": {
 "itemCode": "storage_chest",
@@ -927,10 +866,30 @@
 "name": "피크닉 차원상자",
 "sprite": "storage_chest_picnic"
 },
-"hourglass:crystal_orb": {
-"itemCode": "hourglass",
-"name": "마력 수정구",
-"sprite": "hourglass_crystal_orb"
+"storage_chest:moon_jar": {
+"itemCode": "storage_chest",
+"name": "달항아리 차원상자",
+"sprite": "storage_chest_moon_jar"
+},
+"halloween_candy_reward": {
+"itemCode": "levitation_chest",
+"name": "호박 사탕 바구니",
+"sprite": "levitation_chest_ghost_party"
+},
+"harvest_bread_basket": {
+"itemCode": "levitation_chest",
+"name": "빵 바구니",
+"sprite": "bread_basket"
+},
+"harvest_brazier": {
+"itemCode": "campfire",
+"name": "수확제 화로",
+"sprite": "harvest_brazier"
+},
+"compost_bin:leaf_cart": {
+"itemCode": "compost_bin",
+"name": "낙엽 짐수레",
+"sprite": "compost_bin_leaf_cart"
 },
 "town_teleporter:broom": {
 "itemCode": "town_teleporter",
@@ -941,6 +900,176 @@
 "itemCode": "town_teleporter",
 "name": "오솔길 우물",
 "sprite": "town_teleporter_cottage"
+},
+"flower_trellis_arch:stone": {
+"itemCode": "flower_trellis_arch",
+"name": "돌 아치",
+"sprite": "flower_trellis_arch_stone"
+},
+"flower_trellis_arch:iron": {
+"itemCode": "flower_trellis_arch",
+"name": "철제 아치",
+"sprite": "flower_trellis_arch_iron"
+},
+"flower_trellis_arch:temple": {
+"itemCode": "flower_trellis_arch",
+"name": "신전 아치",
+"sprite": "flower_trellis_arch_temple"
+},
+"flower_trellis_arch:white_iron": {
+"itemCode": "flower_trellis_arch",
+"name": "하얀 철제 아치",
+"sprite": "flower_trellis_arch_white_iron"
+},
+"flower_trellis_arch:pink_heart": {
+"itemCode": "flower_trellis_arch",
+"name": "핑크하트 철제 아치",
+"sprite": "flower_trellis_arch_pink_heart"
+},
+"flower_trellis_arch:nightfall": {
+"itemCode": "flower_trellis_arch",
+"name": "밤빛 현무암 아치",
+"sprite": "flower_trellis_arch_nightfall"
+},
+"flower_trellis_arch:fireplace_brick": {
+"itemCode": "flower_trellis_arch",
+"name": "벽난로 벽돌 아치",
+"sprite": "flower_trellis_arch_fireplace_brick"
+},
+"flower_trellis_arch:giwa": {
+"itemCode": "flower_trellis_arch",
+"name": "기와 트렐리스 아치",
+"sprite": "flower_trellis_arch_giwa"
+},
+"flower_trellis_arch:santorini": {
+"itemCode": "flower_trellis_arch",
+"name": "푸른지붕 아치",
+"sprite": "flower_trellis_arch_santorini"
+},
+"rustic_fence:rose_vine": {
+"itemCode": "rustic_fence",
+"name": "꽃덩굴 울타리",
+"sprite": "rustic_fence_rose_vine"
+},
+"rustic_fence:stone_wall": {
+"itemCode": "rustic_fence",
+"name": "돌벽",
+"sprite": "rustic_fence_stone_wall"
+},
+"rustic_fence:iron": {
+"itemCode": "rustic_fence",
+"name": "철제 울타리",
+"sprite": "rustic_fence_iron"
+},
+"rustic_fence:stone_pillar": {
+"itemCode": "rustic_fence",
+"name": "신전 돌울타리",
+"sprite": "rustic_fence_stone_pillar"
+},
+"rustic_fence:white_iron": {
+"itemCode": "rustic_fence",
+"name": "하얀 철제 울타리",
+"sprite": "rustic_fence_white_iron"
+},
+"rustic_fence:pink_heart": {
+"itemCode": "rustic_fence",
+"name": "핑크하트 철제 울타리",
+"sprite": "rustic_fence_pink_heart"
+},
+"rustic_fence:nightfall": {
+"itemCode": "rustic_fence",
+"name": "밤빛 현무암 돌벽",
+"sprite": "rustic_fence_nightfall"
+},
+"rustic_fence:fireplace_brick": {
+"itemCode": "rustic_fence",
+"name": "벽난로 벽돌",
+"sprite": "rustic_fence_fireplace_brick"
+},
+"rustic_fence:giwa": {
+"itemCode": "rustic_fence",
+"name": "기와 나무 울타리",
+"sprite": "rustic_fence_giwa"
+},
+"rustic_fence:santorini": {
+"itemCode": "rustic_fence",
+"name": "푸른지붕 울타리",
+"sprite": "rustic_fence_santorini"
+},
+"root_barrier:swamp_thicket": {
+"itemCode": "root_barrier",
+"name": "늪지 덤불",
+"sprite": "root_barrier_swamp_bush"
+},
+"root_barrier:white_iron_blossom": {
+"itemCode": "root_barrier",
+"name": "흰 철제 꽃덩굴 울타리",
+"sprite": "root_barrier_white_iron_blossom"
+},
+"root_barrier:santorini": {
+"itemCode": "root_barrier",
+"name": "푸른지붕 뿌리장벽",
+"sprite": "root_barrier_santorini"
+},
+"stone_floor:cobblestone": {
+"itemCode": "stone_floor",
+"name": "조약돌",
+"sprite": "stone_floor_cobblestone"
+},
+"stone_floor:grass": {
+"itemCode": "stone_floor",
+"name": "잔디",
+"sprite": "stone_floor_grass"
+},
+"stone_floor:grass_stone": {
+"itemCode": "stone_floor",
+"name": "잔디 석판",
+"sprite": "stone_floor_grass_stone"
+},
+"stone_floor:wooden_deck": {
+"itemCode": "stone_floor",
+"name": "나무 데크",
+"sprite": "stone_floor_wooden_deck"
+},
+"stone_floor:flower_meadow": {
+"itemCode": "stone_floor",
+"name": "꽃잔디",
+"sprite": "stone_floor_flower_meadow"
+},
+"stone_floor:tilled_soil": {
+"itemCode": "stone_floor",
+"name": "갈아엎은 흙",
+"sprite": "stone_floor_tilled_soil"
+},
+"water_channel:edge_upper": {
+"itemCode": "water_channel",
+"name": "위쪽 물결",
+"sprite": "water_channel_edge_upper_left"
+},
+"water_channel:edge_lower": {
+"itemCode": "water_channel",
+"name": "아래쪽 물결",
+"sprite": "water_channel_edge_lower_left"
+},
+"water_channel:creek": {
+"itemCode": "water_channel",
+"name": "개울",
+"sprite": "water_channel_creek"
+},
+"lava_channel:upper": {
+"itemCode": "lava_channel",
+"name": "위쪽 용암길",
+"sprite": "lava_channel_upper_left"
+},
+"lava_channel:lower": {
+"itemCode": "lava_channel",
+"name": "아래쪽 용암길",
+"sprite": "lava_channel_lower_left"
+},
+"lava_channel:lava_field": {
+"itemCode": "lava_channel",
+"name": "용암지대",
+"sprite": "lava_channel_lava_field"
 }
 },
 "adventurers": {
@@ -951,11 +1080,11 @@
 "ella": "엘라",
 "serin": "세린",
 "rowan": "로완",
-"earth_guardian": "가이온",
-"steel_knight": "아론",
+"gaion": "가이온",
+"aron": "아론",
 "miru": "미루",
-"moon_priest": "루나",
-"fog_shaman": "안카",
+"luna": "루나",
+"anka": "안카",
 "rei": "레이",
 "vela": "벨라",
 "dion": "디온",
@@ -984,6 +1113,8 @@
 "black_thorn_sapling": "black_thorn_sapling",
 "aging_red_flower_seed": "red_flower_seed",
 "aging_sunset_bush_seed": "sunset_bush_seed",
+"hollow_pumpkin": "hollow_pumpkin",
+"smiling_pumpkin": "smiling_pumpkin",
 "herb": "herb",
 "red_flower_leaf": "red_flower_leaf",
 "blue_moss": "blue_moss",
@@ -999,12 +1130,14 @@
 "nightshade_root": "nightshade_root",
 "vine_tendril": "vine_tendril",
 "black_sap": "black_sap",
+"pumpkin_cauldron": "pumpkin_cauldron",
 "rune_cauldron": "rune_cauldron",
 "gold_cauldron": "gold_cauldron",
 "dia_cauldron": "dia_cauldron",
 "silver_cauldron": "silver_cauldron",
 "copper_cauldron": "copper_cauldron",
 "old_cauldron": "old_cauldron",
+"ghost_candy": "ghost_candy",
 "condensing_flask": "condensing_flask",
 "herbal_tonic": "herbal_tonic",
 "growth_potion": "growth_potion",
@@ -1069,7 +1202,7 @@
 "depletion_potion": "depletion_potion",
 "backflow_potion": "backflow_potion",
 "veil_potion": "veil_potion",
-"bread_oven": "bread_oven",
+"garden_contest_ticket": "garden_contest_ticket",
 "fairy_lantern": "fairy_lantern",
 "crystal_fountain": "crystal_fountain",
 "mana_sprayer": "mana_sprayer",
@@ -1081,7 +1214,6 @@
 "whispering_tea_table": "whispering_tea_table",
 "starlight_garden_trophy": "starlight_garden_trophy",
 "test_tube_planter": "test_tube_planter",
-"garden_contest_ticket": "garden_contest_ticket",
 "garden_sign": "garden_sign",
 "pedestal": "equipment_pedestal",
 "telescope": "telescope",
@@ -1101,6 +1233,11 @@
 "stone_floor": "stone_floor",
 "water_channel": "water_channel",
 "lava_channel": "lava_channel",
+"bread_oven": "bread_oven",
+"pumpkin_pie": "pumpkin_pie",
+"melted_pumpkin_cauldron": "melted_pumpkin_cauldron",
+"soul_orb": "soul_orb",
+"ghost_ember": "ghost_ember",
 "magic_glass": "magic_glass",
 "unnamed_key": "unnamed_key",
 "magic_sand": "magic_sand",
@@ -1117,6 +1254,9 @@
 "refined_fluorite": "refined_fluorite",
 "refined_amber": "refined_amber",
 "refined_crystal": "refined_crystal",
+"refined_onyx": "refined_onyx",
+"pearl": "pearl",
+"opal": "opal",
 "restored_tablet": "restored_tablet",
 "wooden_plank": "wooden_plank",
 "vine_fiber": "vine_fiber",
@@ -1141,7 +1281,6 @@
 "extraction_catalyst": "extraction_catalyst",
 "overheated_onyx": "overheated_onyx",
 "onyx_ore": "onyx_ore",
-"refined_onyx": "refined_onyx",
 "recovery_catalyst": "recovery_catalyst",
 "earths_grace": "earths_grace",
 "hungry_wedge": "hungry_wedge",
@@ -1152,6 +1291,7 @@
 "dia_box_5000": "dia_box_5000",
 "dia_box_15000": "dia_box_15000",
 "moonlight_candle": "moonlight_candle",
+"pumpkin_firework": "pumpkin_firework",
 "guardian_censer": "guardian_censer",
 "leyline_stitching_needle": "leyline_stitching_needle",
 "red_seal": "red_seal",
@@ -1166,6 +1306,12 @@
 "echo_recorder": "echo_recorder",
 "cauldron_controller": "cauldron_controller",
 "condensing_skein": "condensing_skein",
+"dia_scepter": "dia_scepter",
+"dia_plate": "dia_plate",
+"dia_crown": "dia_crown",
+"dia_gauntlet": "dia_gauntlet",
+"dia_veil": "dia_veil",
+"dia_sword": "dia_greatsword",
 "copper_charm": "copper_charm",
 "silver_necklace": "silver_necklace",
 "mana_pendant": "mana_pendant",
@@ -1180,8 +1326,6 @@
 "golden_crown": "golden_crown",
 "mud_mask": "mud_mask",
 "beast_horn": "beast_horn",
-"dia_scepter": "dia_scepter",
-"dia_plate": "dia_plate",
 "tablet_shield": "tablet_shield"
 },
 "itemFolders": {
@@ -1201,6 +1345,8 @@
 "nightshade_sprout_seed": "plants/seeds",
 "sprawling_vine_seed": "plants/seeds",
 "black_thorn_sapling": "plants/seeds",
+"hollow_pumpkin": "plants/produce",
+"smiling_pumpkin": "plants/produce",
 "herb": "plants/produce",
 "red_flower_leaf": "plants/produce",
 "blue_moss": "plants/produce",
@@ -1216,12 +1362,14 @@
 "nightshade_root": "plants/produce",
 "vine_tendril": "plants/produce",
 "black_sap": "plants/produce",
+"pumpkin_cauldron": "items/tools",
 "rune_cauldron": "items/cauldrons",
 "gold_cauldron": "items/cauldrons",
 "dia_cauldron": "items/cauldrons",
 "silver_cauldron": "items/cauldrons",
 "copper_cauldron": "items/cauldrons",
 "old_cauldron": "items/cauldrons",
+"ghost_candy": "potions",
 "condensing_flask": "potions",
 "herbal_tonic": "potions",
 "growth_potion": "potions",
@@ -1286,7 +1434,7 @@
 "depletion_potion": "potions",
 "backflow_potion": "potions",
 "veil_potion": "potions",
-"bread_oven": "items/ornament",
+"garden_contest_ticket": "items/materials",
 "fairy_lantern": "items/ornament",
 "crystal_fountain": "items/ornament",
 "mana_sprayer": "items/ornament",
@@ -1298,7 +1446,6 @@
 "whispering_tea_table": "items/ornament",
 "starlight_garden_trophy": "items/ornament",
 "test_tube_planter": "items/ornament",
-"garden_contest_ticket": "items/materials",
 "garden_sign": "items/ornament",
 "equipment_pedestal": "items/ornament",
 "telescope": "items/ornament",
@@ -1318,6 +1465,11 @@
 "stone_floor": "items/ornament",
 "water_channel": "items/ornament",
 "lava_channel": "items/ornament",
+"bread_oven": "items/ornament",
+"pumpkin_pie": "items/materials",
+"melted_pumpkin_cauldron": "items/materials",
+"soul_orb": "items/materials",
+"ghost_ember": "items/materials",
 "magic_glass": "items/materials",
 "unnamed_key": "items/materials",
 "magic_sand": "items/materials",
@@ -1334,6 +1486,9 @@
 "refined_fluorite": "items/materials",
 "refined_amber": "items/materials",
 "refined_crystal": "items/materials",
+"refined_onyx": "items/materials",
+"pearl": "items/materials",
+"opal": "items/materials",
 "restored_tablet": "items/materials",
 "wooden_plank": "items/materials",
 "vine_fiber": "items/materials",
@@ -1358,7 +1513,6 @@
 "extraction_catalyst": "items/materials",
 "overheated_onyx": "items/materials",
 "onyx_ore": "items/materials",
-"refined_onyx": "items/materials",
 "recovery_catalyst": "items/materials",
 "earths_grace": "items/materials",
 "hungry_wedge": "items/materials",
@@ -1369,6 +1523,7 @@
 "dia_box_5000": "items/tools",
 "dia_box_15000": "items/tools",
 "moonlight_candle": "items/tools",
+"pumpkin_firework": "items/tools",
 "guardian_censer": "items/tools",
 "leyline_stitching_needle": "items/tools",
 "red_seal": "items/tools",
@@ -1383,6 +1538,12 @@
 "echo_recorder": "items/tools",
 "cauldron_controller": "items/tools",
 "condensing_skein": "items/tools",
+"dia_scepter": "items/equipment",
+"dia_plate": "items/equipment",
+"dia_crown": "items/equipment",
+"dia_gauntlet": "items/equipment",
+"dia_veil": "items/equipment",
+"dia_greatsword": "items/equipment",
 "copper_charm": "items/equipment",
 "silver_necklace": "items/equipment",
 "mana_pendant": "items/equipment",
@@ -1397,11 +1558,34 @@
 "golden_crown": "items/equipment",
 "mud_mask": "items/equipment",
 "beast_horn": "items/equipment",
-"dia_scepter": "items/equipment",
-"dia_plate": "items/equipment",
 "tablet_shield": "items/equipment",
 "default_cauldron": "items/cauldrons",
 "lucky_cauldron": "items/cauldrons",
+"working_shelf_ghost_party": "items/ornament",
+"star_music_box_ghost_party": "items/ornament",
+"star_music_box_marble_harp": "items/ornament",
+"harvest_moon_lantern": "items/ornament",
+"fairy_lantern_acorn": "items/ornament",
+"fairy_lantern_crystal_flower": "items/ornament",
+"crystal_fountain_whale": "items/ornament",
+"crystal_fountain_garden_stone": "items/ornament",
+"mana_sprayer_heart_perfume": "items/ornament",
+"mana_sprayer_bee": "items/ornament",
+"mana_sprayer_cherub": "items/ornament",
+"harvest_goddess_statue": "items/ornament",
+"witch_scarecrow_fearstalk": "items/ornament",
+"witch_scarecrow_parasol": "items/ornament",
+"witch_scarecrow_pink_lace_parasol": "items/ornament",
+"warding_stone_ghost_party": "items/ornament",
+"warding_stone_beacon": "items/ornament",
+"warding_stone_watchtower": "items/ornament",
+"farmers_baton_ghost_party": "items/ornament",
+"whispering_tea_table_rose": "items/ornament",
+"whispering_tea_table_traditional": "items/ornament",
+"equipment_pedestal_sunbed": "items/ornament",
+"equipment_pedestal_swim_ring": "items/ornament",
+"telescope_ghost_party": "items/ornament",
+"telescope_pink_heart": "items/ornament",
 "merchant_stall_moonlit": "items/ornament",
 "merchant_stall_mushroom": "items/ornament",
 "merchant_stall_pearl": "items/ornament",
@@ -1409,57 +1593,11 @@
 "merchant_stall_cauldron": "items/ornament",
 "merchant_stall_mine": "items/ornament",
 "merchant_stall_lemonade": "items/ornament",
-"bread_basket": "items/ornament",
-"harvest_goddess_statue": "items/ornament",
-"harvest_moon_lantern": "items/ornament",
-"harvest_brazier": "items/ornament",
-"root_barrier_white_iron_blossom": "items/ornament",
-"crystal_fountain_whale": "items/ornament",
-"warding_stone_beacon": "items/ornament",
-"mana_sprayer_heart_perfume": "items/ornament",
-"fairy_lantern_acorn": "items/ornament",
-"fairy_lantern_crystal_flower": "items/ornament",
-"witch_scarecrow_fearstalk": "items/ornament",
-"witch_scarecrow_parasol": "items/ornament",
-"witch_scarecrow_pink_lace_parasol": "items/ornament",
+"merchant_stall_marble_temple": "items/ornament",
 "working_shelf_study_desk": "items/ornament",
 "working_shelf_pink_vanity": "items/ornament",
-"whispering_tea_table_rose": "items/ornament",
-"equipment_pedestal_sunbed": "items/ornament",
-"equipment_pedestal_swim_ring": "items/ornament",
-"telescope_pink_heart": "items/ornament",
-"stone_floor_cobblestone": "items/ornament",
-"stone_floor_grass": "items/ornament",
-"stone_floor_grass_stone": "items/ornament",
-"stone_floor_wooden_deck": "items/ornament",
-"flower_trellis_arch_iron": "items/ornament",
-"flower_trellis_arch_stone": "items/ornament",
-"flower_trellis_arch_temple": "items/ornament",
-"flower_trellis_arch_white_iron": "items/ornament",
-"flower_trellis_arch_pink_heart": "items/ornament",
-"flower_trellis_arch_nightfall": "items/ornament",
-"flower_trellis_arch_fireplace_brick": "items/ornament",
-"rustic_fence_stone_pillar": "items/ornament",
-"rustic_fence_stone_wall": "items/ornament",
-"rustic_fence_iron": "items/ornament",
-"rustic_fence_rose_vine": "items/ornament",
-"rustic_fence_white_iron": "items/ornament",
-"rustic_fence_pink_heart": "items/ornament",
-"rustic_fence_nightfall": "items/ornament",
-"rustic_fence_fireplace_brick": "items/ornament",
-"warding_stone_watchtower": "items/ornament",
-"root_barrier_swamp_bush": "items/ornament",
-"stone_floor_flower_meadow": "items/ornament",
-"stone_floor_tilled_soil": "items/ornament",
-"water_channel_edge_upper_left": "items/ornament",
-"water_channel_edge_upper_right": "items/ornament",
-"water_channel_edge_lower_left": "items/ornament",
-"water_channel_edge_lower_right": "items/ornament",
-"lava_channel_upper_left": "items/ornament",
-"lava_channel_upper_right": "items/ornament",
-"lava_channel_lower_left": "items/ornament",
-"lava_channel_lower_right": "items/ornament",
-"crystal_fountain_garden_stone": "items/ornament",
+"hourglass_crystal_orb": "items/ornament",
+"hourglass_marble_armillary": "items/ornament",
 "storage_chest_sword": "items/ornament",
 "storage_chest_grass": "items/ornament",
 "storage_chest_star": "items/ornament",
@@ -1468,8 +1606,46 @@
 "storage_chest_rune": "items/ornament",
 "storage_chest_travel_bag": "items/ornament",
 "storage_chest_picnic": "items/ornament",
-"hourglass_crystal_orb": "items/ornament",
+"storage_chest_moon_jar": "items/ornament",
+"levitation_chest_ghost_party": "items/ornament",
+"bread_basket": "items/ornament",
+"harvest_brazier": "items/ornament",
+"compost_bin_leaf_cart": "items/ornament",
 "town_teleporter_broom": "items/ornament",
-"town_teleporter_cottage": "items/ornament"
+"town_teleporter_cottage": "items/ornament",
+"flower_trellis_arch_stone": "items/ornament",
+"flower_trellis_arch_iron": "items/ornament",
+"flower_trellis_arch_temple": "items/ornament",
+"flower_trellis_arch_white_iron": "items/ornament",
+"flower_trellis_arch_pink_heart": "items/ornament",
+"flower_trellis_arch_nightfall": "items/ornament",
+"flower_trellis_arch_fireplace_brick": "items/ornament",
+"flower_trellis_arch_giwa": "items/ornament",
+"flower_trellis_arch_santorini": "items/ornament",
+"rustic_fence_rose_vine": "items/ornament",
+"rustic_fence_stone_wall": "items/ornament",
+"rustic_fence_iron": "items/ornament",
+"rustic_fence_stone_pillar": "items/ornament",
+"rustic_fence_white_iron": "items/ornament",
+"rustic_fence_pink_heart": "items/ornament",
+"rustic_fence_nightfall": "items/ornament",
+"rustic_fence_fireplace_brick": "items/ornament",
+"rustic_fence_giwa": "items/ornament",
+"rustic_fence_santorini": "items/ornament",
+"root_barrier_swamp_bush": "items/ornament",
+"root_barrier_white_iron_blossom": "items/ornament",
+"root_barrier_santorini": "items/ornament",
+"stone_floor_cobblestone": "items/ornament",
+"stone_floor_grass": "items/ornament",
+"stone_floor_grass_stone": "items/ornament",
+"stone_floor_wooden_deck": "items/ornament",
+"stone_floor_flower_meadow": "items/ornament",
+"stone_floor_tilled_soil": "items/ornament",
+"water_channel_edge_upper_left": "items/ornament",
+"water_channel_edge_lower_left": "items/ornament",
+"water_channel_creek": "items/ornament",
+"lava_channel_upper_left": "items/ornament",
+"lava_channel_lower_left": "items/ornament",
+"lava_channel_lava_field": "items/ornament"
 }
 }

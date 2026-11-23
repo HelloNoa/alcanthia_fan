@@ -386,17 +386,17 @@
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/refined_fluorite.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/refined_fluorite_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>가공된 형석</h2></div>
         <dl><div><dt>분류</dt><dd>일반</dd></div><div><dt>제작 시간</dt><dd>4분</dd></div><div><dt>필요 레벨</dt><dd>Lv 2</dd></div><div><dt>제작 재료</dt><dd>형석 원석 + 마력결정</dd></div><div><dt>사용처</dt><dd>제작 요정 등불</dd></div><div><dt>획득</dt><dd>제작</dd></div></dl>
-        <div class="seo-card-notes"><p>피격 시 형광 1 축적, 5 도달 시 전체 적에게 ATK×${GP(e).toFixed(1)} 마력 폭발</p><p>마력결정으로 형석을 연마한 보석. 내부에서 은은한 마력이 맥동한다.</p></div>
+        <div class="seo-card-notes"><p>피격 5회마다 적 전체 ATK × (강화도+1) × 0.1 피해. 같은 종류는 최고 강화도만 적용</p><p>마력결정으로 형석을 연마한 보석. 내부에서 은은한 마력이 맥동한다.</p></div>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/refined_amber.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/refined_amber_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>가공된 호박석</h2></div>
         <dl><div><dt>분류</dt><dd>일반</dd></div><div><dt>제작 시간</dt><dd>4분</dd></div><div><dt>필요 레벨</dt><dd>Lv 2</dd></div><div><dt>제작 재료</dt><dd>호박석 원석 + 마력결정</dd></div><div><dt>획득</dt><dd>제작</dd></div></dl>
-        <div class="seo-card-notes"><p>공격 시 ${$P(e)}% 확률로 적 1턴 스턴</p><p>마력결정으로 호박석을 연마한 보석. 고대의 마력이 호박빛 속에 잠들어 있다.</p></div>
+        <div class="seo-card-notes"><p>공격 시 (강화도+1) × 5% 확률로 기절. 같은 종류는 최고 강화도만 적용</p><p>마력결정으로 호박석을 연마한 보석. 고대의 마력이 호박빛 속에 잠들어 있다.</p></div>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/refined_crystal.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/refined_crystal_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>정제된 수정</h2></div>
         <dl><div><dt>분류</dt><dd>일반</dd></div><div><dt>제작 시간</dt><dd>4분</dd></div><div><dt>필요 레벨</dt><dd>Lv 3</dd></div><div><dt>제작 재료</dt><dd>수정 원석 + 마력결정</dd></div><div><dt>획득</dt><dd>제작</dd></div></dl>
-        <div class="seo-card-notes"><p>피격 시 받은 데미지의 ${HP(e)}%를 MP로 환원</p><p>마력결정으로 수정 원석을 연마한 보석. 수정 격자 안에 마력이 흐른다.</p></div>
+        <div class="seo-card-notes"><p>받은 피해의 (강화도+1) × 10%를 MP로 환원. 같은 종류는 최고 강화도만 적용</p><p>마력결정으로 수정 원석을 연마한 보석. 수정 격자 안에 마력이 흐른다.</p></div>
       </article>
       <article class="seo-card">
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/restored_tablet.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/restored_tablet_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>복원된 석판</h2></div>
@@ -877,6 +877,76 @@
         <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/ornament/test_tube_planter.png" data-fallback-src="https://game.alcanthia.com/assets/items/ornament/test_tube_planter_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>시험관 화분</h2></div>
         <dl><div><dt>분류</dt><dd>일반</dd></div></dl>
         <div class="seo-card-notes"><p>함께 실험하고 살펴준 마녀들에게 전하는 작은 화분. 맑은 시험관 안에서 새싹이 자란다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/plants/produce/hollow_pumpkin.png" data-fallback-src="https://game.alcanthia.com/assets/plants/produce/hollow_pumpkin_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>속 빈 호박</h2></div>
+        <dl><div><dt>분류</dt><dd>수확물</dd></div></dl>
+        <div class="seo-card-notes"><p>속이 텅 빈 어린 호박. 귀를 대면 바람이 지나가는 소리가 난다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/plants/produce/smiling_pumpkin.png" data-fallback-src="https://game.alcanthia.com/assets/plants/produce/smiling_pumpkin_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>웃는 호박</h2></div>
+        <dl><div><dt>분류</dt><dd>수확물</dd></div></dl>
+        <div class="seo-card-notes"><p>오랫동안 밤공기를 머금은 호박. 누가 새기지 않았는데도 웃고 있다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/tools/pumpkin_cauldron.png" data-fallback-src="https://game.alcanthia.com/assets/items/tools/pumpkin_cauldron_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>호박 가마솥</h2></div>
+        <dl><div><dt>분류</dt><dd>도구</dd></div></dl>
+        <div class="seo-card-notes"><p>1회 연성하면 녹아버림 · 유령맞이 축제 기간 한정 가마솥 +10 효과 · 자동연성 및 자동수거 불가</p><p>호박을 파서 만든 가마솥. 모닥불에 올리면 바로 녹아내린다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/pumpkin_pie.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/pumpkin_pie_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>호박 파이</h2></div>
+        <dl><div><dt>분류</dt><dd>일반</dd></div></dl>
+        <div class="seo-card-notes"><p>유령맞이 축제에서 카이에게 선물</p><p>노릇한 파이 속에 부드러운 호박이 가득하다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/melted_pumpkin_cauldron.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/melted_pumpkin_cauldron_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>녹은 호박 가마솥</h2></div>
+        <dl><div><dt>분류</dt><dd>일반</dd></div></dl>
+        <div class="seo-card-notes"><p>불꽃을 다 품어낸 호박 가마솥. 가장자리가 부드럽게 녹아내렸다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/soul_orb.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/soul_orb_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>영혼의 구슬</h2></div>
+        <dl><div><dt>분류</dt><dd>일반</dd></div></dl>
+        <div class="seo-card-notes"><p>유령맞이 축제에서 제단에 봉헌</p><p>투명한 구슬 안에서 작은 빛들이 천천히 맴돈다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/ghost_ember.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/ghost_ember_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>유령불씨</h2></div>
+        <dl><div><dt>분류</dt><dd>일반</dd></div></dl>
+        <div class="seo-card-notes"><p>차갑게 타오르는 불씨. 바람이 불어도 좀처럼 꺼지지 않는다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/pearl.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/pearl_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>진주</h2></div>
+        <dl><div><dt>분류</dt><dd>일반</dd></div></dl>
+        <div class="seo-card-notes"><p>다음 세공 시 장비 강화도와 진주 강화도+1 중 높은 값 적용. 성공률이 높아지면 성공 여부와 무관하게 소모</p><p>조개가 오랜 시간 품어 낸 우윳빛 보석. 둥근 표면에 은은한 빛이 감돈다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/materials/opal.png" data-fallback-src="https://game.alcanthia.com/assets/items/materials/opal_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>오팔</h2></div>
+        <dl><div><dt>분류</dt><dd>일반</dd></div></dl>
+        <div class="seo-card-notes"><p>ATK·DEF +(강화도+1), HP·MP +(강화도+1)×2. 같은 종류는 최고 강화도만 적용</p><p>깊은 밤빛 안에 서로 다른 빛이 어우러지는 보석.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/tools/pumpkin_firework.png" data-fallback-src="https://game.alcanthia.com/assets/items/tools/pumpkin_firework_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>호박 폭죽</h2></div>
+        <dl><div><dt>분류</dt><dd>도구</dd></div></dl>
+        <div class="seo-card-notes"><p>작은 호박 속에 밤하늘을 수놓을 불꽃이 잠들어 있다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/equipment/dia_crown.png" data-fallback-src="https://game.alcanthia.com/assets/items/equipment/dia_crown_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>다이아 크라운</h2></div>
+        <dl><div><dt>분류</dt><dd>장비</dd></div><div><dt>획득</dt><dd>다이아 상점</dd></div><div><dt>기본 스탯</dt><dd>HP 50 · MP 50</dd></div></dl>
+        <div class="seo-card-notes"><p>금관을 따라 보랏빛 다이아가 박힌 왕관. 황금빛 테두리 사이로 보랏빛 광채가 흐른다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/equipment/dia_gauntlet.png" data-fallback-src="https://game.alcanthia.com/assets/items/equipment/dia_gauntlet_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>다이아 건틀릿</h2></div>
+        <dl><div><dt>분류</dt><dd>장비</dd></div><div><dt>획득</dt><dd>다이아 상점</dd></div><div><dt>기본 스탯</dt><dd>ATK 25 · HP 50</dd></div></dl>
+        <div class="seo-card-notes"><p>보랏빛 다이아를 두른 건틀릿. 금빛 관절 마디 사이로 보랏빛 광채가 번진다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/equipment/dia_veil.png" data-fallback-src="https://game.alcanthia.com/assets/items/equipment/dia_veil_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>다이아 베일</h2></div>
+        <dl><div><dt>분류</dt><dd>장비</dd></div><div><dt>획득</dt><dd>다이아 상점</dd></div><div><dt>기본 스탯</dt><dd>DEF 50 · MP 50</dd></div></dl>
+        <div class="seo-card-notes"><p>보랏빛 다이아가 빛나는 베일. 반투명한 천 위로 보랏빛 무늬가 아른거린다.</p></div>
+      </article>
+      <article class="seo-card">
+        <div class="seo-card-title"><img src="https://game.alcanthia.com/assets/items/equipment/dia_greatsword.png" data-fallback-src="https://game.alcanthia.com/assets/items/equipment/dia_greatsword_anim.png" alt="" loading="lazy" decoding="async" width="48" height="48"><h2>다이아 소드</h2></div>
+        <dl><div><dt>분류</dt><dd>장비</dd></div><div><dt>획득</dt><dd>다이아 상점</dd></div><div><dt>기본 스탯</dt><dd>ATK 25 · DEF 50</dd></div></dl>
+        <div class="seo-card-notes"><p>보랏빛 다이아를 박아 벼린 검. 예리한 칼날과 단단한 검신을 함께 갖췄다.</p></div>
       </article>
     </section>
     <p class="seo-empty" data-seo-empty hidden>검색 결과가 없습니다.</p>

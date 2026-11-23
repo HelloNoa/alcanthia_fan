@@ -104,9 +104,36 @@ def sync_combat_data(source, data):
     if not table: raise ValueError('Adventurer table missing')
     data['adventurers'] = literal(table)
     if len(data['adventurers']) < 20: raise ValueError('Incomplete adventurer table')
+    # Production monster basics use one small declarative skill constructor.
+    monsters = parent_object(source, 'wolf:{name:')
+    helper = re.search(r'(\w+)=\(t,e,n=1\)=>\(\{id:`\$\{t\}_atk`,spriteKey:`monskill_\$\{t\}_atk`,name:e,description:"기본 공격",type:"attack",coefficient:n,mpCost:0,cooldown:0\}\)', source)
+    if not monsters or not helper: raise ValueError('Monster literal/attack constructor changed')
+    def basic(m):
+        code, name, coefficient = m.groups()
+        return '{id:' + json.dumps(code+'_atk') + ',spriteKey:' + json.dumps('monskill_'+code+'_atk') + ',name:' + json.dumps(name) + ',description:"기본 공격",type:"attack",coefficient:' + (coefficient or '1') + ',mpCost:0,cooldown:0}'
+    monsters = re.sub(re.escape(helper.group(1)) + r'\("([a-z_]+)","([^"\\]+)"(?:,([.0-9]+))?\)', basic, monsters)
+    data['monsters'] = literal(monsters)
+    data['equipment_stats'] = literal(parent_object(source, 'dia_scepter:{atk:'))
+    zones = parent_object(source, 'beginner_forest:{name:')
+    if not zones: raise ValueError('Zone table missing')
+    for code, entry in split_top(zones):
+        fields = dict(split_top(entry))
+        data.setdefault('zones', {}).setdefault(code, {}).update({key: literal(fields[key]) for key in ('name','rule','monsters')})
+    data['gem_effects'].update({
+        'refined_fluorite': {'name':'형광 축적', 'desc':'피격 5회마다 적 전체 ATK × (강화도+1) × 0.1 피해. 같은 종류는 최고 강화도만 적용'},
+        'refined_amber': {'name':'고대의 속박', 'desc':'공격 시 (강화도+1) × 5% 확률로 기절. 같은 종류는 최고 강화도만 적용'},
+        'refined_crystal': {'name':'마력 흡수', 'desc':'받은 피해의 (강화도+1) × 10%를 MP로 환원. 같은 종류는 최고 강화도만 적용'},
+        'opal': {'name':'무지갯빛 공명', 'desc':'ATK·DEF +(강화도+1), HP·MP +(강화도+1)×2. 같은 종류는 최고 강화도만 적용'},
+        'pearl': {'name':'진주의 품', 'desc':'다음 세공 시 장비 강화도와 진주 강화도+1 중 높은 값 적용. 성공률이 높아지면 성공 여부와 무관하게 소모'},
+    })
     if '횟수제 포션 효과를 최대' not in source or '포션 제거' not in source:
         raise ValueError('Depletion potion use definition changed')
     data.setdefault('potion_use_effects', {})['depletion_potion'] = {
         'formula': '횟수제 포션 효과를 최대 ${e+1}개 선택해서 제거',
         'base': '횟수제 포션 효과를 선택해서 제거 (강화도+1개)'}
     data.setdefault('transmute_effects', {})['depletion_potion'] = '농축 플라스크에 마지막으로 담은 포션을 제거 (강화도에 따라 제거 개수 증가)'
+
+    uses = data.setdefault('potion_use_effects', {})
+    uses['plague_potion'] = {'formula':'선택 식물을 주변 8방향의 빈칸으로 최대 ${1+e}개 복제 (+0). 복제된 식물에서 이어서 확산하며 울타리에 막힘', 'base':'주변 8방향 빈칸으로 연쇄 복제 (+0). 식물·장식물·울타리를 건너뛰지 않음'}
+    uses['phantom_potion'] = {'formula':'선택 식물 주변 8칸 중 빈칸 1곳에 복제 (강화도 최대 ${e}). 울타리에 막힘', 'base':'주변 8칸 중 빈칸 1곳에 복제. 울타리에 막힘'}
+    uses['sunset_potion'] = {'formula':'선택 식물부터 상하좌우로 이어진 자체 숙성 작물 최대 ${1+e}그루 즉시 숙성', 'base':'자체 숙성 작물만 적용. 빈칸·대상이 아닌 식물·울타리를 건너뛰지 않음. 석양 절벽의 일반 작물 제외'}

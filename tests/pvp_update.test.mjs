@@ -19,7 +19,7 @@ test('production potion changes include diminishing pierce, enemy taunt, and for
   assert.deepEqual(gd.potion_combat.forgetting_potion.effects[0].map(e=>e.op), ['dispel_all','cooldown_reduce','hp','mp']);
   assert.match(gd.potion_use_effects.depletion_potion.base, /선택해서 제거/);
   assert.match(gd.transmute_effects.depletion_potion, /농축 플라스크/);
-  assert.equal(gd.skills.dominion, undefined);
+  assert.equal(gd.skills.dominion.maxLevel, 2);
   assert.ok(gd.skills.soul_confrontation);
 });
 test('potion self buff lasts exactly four actions including the drinking action', () => {
@@ -35,7 +35,7 @@ test('ally potion buff starts on each recipients next action', () => {
 });
 test('AI chooses fixed damage over attack damage stopped by a damage cap', () => {
   const fixed = {id:'fixed',name:'fixed',type:'status',mpCost:0,cooldown:0,effects:[{op:'hp',target:'enemy_one',flat:-5}]};
-  const result = run(side([unit('a',[hit,fixed],true)]), side([unit('b')],[potion('moss_jelly',[{op:'status',effectId:'cap',target:'self',status:'dmg_cap',flat:1,duration:30}])]), 'enemy_first_interleaved');
+  const result = run(side([unit('a',[hit,fixed],true)]), side([unit('b')],[potion('moss_jelly',[{op:'status',effectId:'cap',target:'self',status:'dmg_cap',flat:1,durationActions:30}])]), 'enemy_first_interleaved');
   assert.equal(result.events.find(e=>e.type==='skill').skillId,'fixed');
 });
 test('AI avoids MP attacks blocked by anti magic', () => {
@@ -51,7 +51,7 @@ test('duel result requires both rounds and treats timeouts as draws', () => {
   const stuck = { adventurers:{a:{name:'a',atk:0,def:0,hp:100,mp:0,skills:[]}},items:{} };
   const result = simulateDuel({adventurers:[{id:'a'}]}, {adventurers:[{id:'a'}]}, stuck);
   assert.equal(result.outcome,'draw');
-  assert.ok(result.rounds.every(r=>r.timedOut && r.totalTurns===30));
+  assert.ok(result.rounds.every(r=>r.timedOut && r.totalActions===200));
 });
 test('public equipment is separated by battle mode, including deliberately empty maps', () => {
   const profile = {adventurerEquipment:{sorin:{itemKey:'dia_scepter+9'}},
@@ -77,8 +77,8 @@ else:
   assert.equal(result.status,0,result.stderr);
 });
 
-const inflict = (...effects) => ({id:'inflict',name:'inflict',type:'status',mpCost:0,cooldown:99,effects});
-const status = (type, flat=0) => ({op:'status',effectId:`fixture_${type}_${flat}`,target:'enemy_all',status:type,flat,duration:8});
+const inflict = (...effects) => ({id:'inflict',name:'inflict',type:'status',mpCost:0,cooldown:99,immediate:true,effects});
+const status = (type, flat=0) => ({op:'status',effectId:`fixture_${type}_${flat}`,target:'enemy_all',status:type,flat,durationActions:8});
 test('purification is used after debuffs appear and cleans the whole party while preserving buffs', () => {
   const result = run(side([unit('a',[hit],true),unit('c',[hit],true)], [potion('purification_potion')]),
     side([unit('b',[inflict(status('poison',1),status('blind'),status('backflow'),status('atk_buff',-5),status('def_buff',12))])]), 'ally_first');

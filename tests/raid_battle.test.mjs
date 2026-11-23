@@ -45,26 +45,11 @@ const runLowLevelBattle = (ally, enemy, seed = 1) => {
   return MI({ seed, ally, enemy, rule: "enemy_first_interleaved" });
 };
 
-test("veil blocks one direct damaging potion hit and consumes one guard", () => {
-  const attacker = lowLevelSide(
-    [bareUnit("attacker")],
-    [lowLevelPotion("explosion_potion")],
-  );
-  const defender = lowLevelSide(
-    [bareUnit("defender")],
-    [lowLevelPotion("veil_potion")],
-  );
-  const result = runLowLevelBattle(attacker, defender);
-  const explosion = result.events.find((event) =>
-    event.type === "potion_use" && event.itemCode === "explosion_potion");
-
-  assert.match(explosion.text, /장막/);
-  assert.equal(explosion.hpChanges.length, 0);
-  assert.equal(
-    explosion.snapshots.find((unit) => unit.unitId === "defender")
-      .statusEffects.some((status) => status.type === "potion_guard"),
-    false,
-  );
+test("AI saves damaging potions while the target is protected by a veil", () => {
+  const result = runLowLevelBattle(lowLevelSide([bareUnit("attacker")], [lowLevelPotion("explosion_potion")]),
+    lowLevelSide([bareUnit("defender")], [lowLevelPotion("veil_potion")]));
+  assert.ok(result.events.some(e => e.itemCode === "veil_potion"));
+  assert.equal(result.events.some(e => e.itemCode === "explosion_potion"), false);
 });
 
 test("backflow deals fixed damage from the next actual skill MP spend", () => {
@@ -72,8 +57,8 @@ test("backflow deals fixed damage from the next actual skill MP spend", () => {
     id: "mp_skill",
     name: "마나 기술",
     spriteKey: "",
-    type: "status",
-    coefficient: 0,
+    type: "attack",
+    coefficient: 0.1,
     mpCost: 20,
     cooldown: 0,
     effects: [],
@@ -273,11 +258,11 @@ test("a hidden defense party is not mistaken for an empty defense party", () => 
 
 test("raid rules alternate one unit at a time from the selected opening side", () => {
   const attacker = {
-    adventurers: [{ id: "dion" }, { id: "aria" }],
+    adventurers: [{ id: "dion" }, { id: "kai" }],
     potions: [],
   };
   const defender = {
-    adventurers: [{ id: "dion" }, { id: "aria" }],
+    adventurers: [{ id: "dion" }, { id: "kai" }],
     potions: [],
   };
 
@@ -303,18 +288,18 @@ test("raid rules alternate one unit at a time from the selected opening side", (
   assert.deepEqual(actors(defenderFirst), [
     "raid_defender_dion_0",
     "raid_attacker_dion_0",
-    "raid_defender_aria_1",
-    "raid_attacker_aria_1",
+    "raid_defender_kai_1",
+    "raid_attacker_kai_1",
   ]);
   assert.deepEqual(actors(attackerFirst), [
     "raid_attacker_dion_0",
     "raid_defender_dion_0",
-    "raid_attacker_aria_1",
-    "raid_defender_aria_1",
+    "raid_attacker_kai_1",
+    "raid_defender_kai_1",
   ]);
 });
 
-test("empty defense wins immediately and unresolved fights stop at 30 turns", () => {
+test("empty defense wins immediately and unresolved fights stop at 200 actions", () => {
   const attacker = { adventurers: [{ id: "dion" }], potions: [] };
   const automatic = simulateRaid(
     attacker,
@@ -338,7 +323,8 @@ test("empty defense wins immediately and unresolved fights stop at 30 turns", ()
     1,
   );
   assert.equal(timeout.victory, false);
-  assert.equal(timeout.totalTurns, 30);
+  assert.equal(timeout.totalActions, 200);
+  assert.equal(timeout.timedOut, true);
 });
 
 test("raid ends before the defender acts when the opening attack wipes the party", () => {

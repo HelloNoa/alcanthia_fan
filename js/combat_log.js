@@ -145,7 +145,7 @@ export function renderCombatFlow(sample, {
         const statuses = (unit.statusEffects || [])
           .filter((status) => status.turnsLeft !== 0)
           .slice(0, 4)
-          .map((status) => `<span class="adv-status" title="${escapeHtml(status.type)}">${escapeHtml(STATUS_NAMES[status.type] || status.type)}${status.turnsLeft != null ? ` ${status.turnsLeft}T` : ""}</span>`)
+          .map((status) => `<span class="adv-status" title="${escapeHtml(status.type)}">${escapeHtml(STATUS_NAMES[status.type] || status.type)}${status.turnsLeft != null ? ` ${status.turnsLeft}${status.durationUnit === "actions" ? "회" : status.durationUnit === "attacks" ? "공격" : "턴"}` : ""}</span>`)
           .join("");
         return `<div class="adv-state-unit${hp <= 0 ? " dead" : ""}${critical ? " critical" : ""}" style="--hp:${hpPct.toFixed(1)}%;--mp:${mpPct.toFixed(1)}%">
           <span class="adv-state-icon" data-battle-unit="${escapeHtml(unit.unitId)}"></span>
@@ -175,7 +175,11 @@ export function renderCombatFlow(sample, {
     const snapshotMap = new Map(latestSnapshot.map((unit) => [unit.unitId, unit]));
     const stats = statsFor(group.events);
     const open = sample.totalTurns <= 8 || turn <= 2 || turn === sample.totalTurns;
-    const timeMarkup = secondsForTurn
+    const lastAction = Math.max(0, ...sample.events.filter(e => e.turn <= turn).map(e => e.actionNumber || 0));
+    const enemySkips = sample.events.filter(e => e.turn <= turn && e.skippedActorId && !isAlly(e.skippedActorId)).length;
+    const timeMarkup = sample.durationMs != null && lastAction
+      ? `<span class="adv-turn-time">누적 ${formatSeconds(lastAction * 2 - enemySkips)} · ${lastAction}행동</span>`
+      : secondsForTurn
       ? `<span class="adv-turn-time">누적 ${formatSeconds(secondsForTurn(turn))}</span>`
       : "";
     turns.push(`<details class="adv-turn"${open ? " open" : ""}>
@@ -202,7 +206,7 @@ export function renderCombatFlow(sample, {
   const engravingText = engravingCounts.length
     ? engravingCounts.map(({ label, count }) => `${label} ${count}회`).join(" · ")
     : "발동 없음";
-  const actionCount = sample.events.filter((event) => event.text).length;
+  const actionCount = sample.totalActions ?? sample.events.filter((event) => event.text).length;
   const emptyMarkup = sample.totalTurns === 0
     ? `<div class="adv-event-empty">방어 파티가 없어 전투 없이 승리합니다.</div>`
     : "";

@@ -211,3 +211,14 @@ test("split bundle sync records the module containing the notes", async () => {
   assert.equal(result.source.version, "split-v2");
   assert.deepEqual(result.notes, extractPatchNotes(literal));
 });
+
+test('production patch links survive parsing and rendering, unsafe links fail closed',()=>{
+ const link={label:'전투 개편',href:'https://alcanthia.com/261118-battle-update-patch-notes.html'};
+ const source=literal.replace('fixes:["오류 수정"]','fixes:["오류 수정"],links:[{label:"전투 개편",href:"'+link.href+'"}]');
+ const parsed=extractPatchNotes(source);
+ assert.deepEqual(parsed[0].links,[link]);
+ assert.match(renderPatchNotesContent({...snapshot(),notes:parsed}),/href="https:\/\/alcanthia.com\/261118-battle-update-patch-notes.html"/);
+ for(const bad of ['javascript:alert(1)','https://evil.test/x','https://alcanthia.com@evil.test/x'])assert.throws(()=>extractPatchNotes(source.replace(link.href,bad)));
+ assert.throws(()=>extractPatchNotes(source.replace('label:"전투 개편"','label:globalThis.intrusion=true')));
+ assert.equal(globalThis.intrusion,undefined);
+});
