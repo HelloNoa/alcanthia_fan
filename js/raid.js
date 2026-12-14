@@ -1,3 +1,4 @@
+import { growthEditor } from "./combat_growth.js";
 import { partyOrderControls } from "./party_order.js";
 import { api, gamedata } from "./api.js";
 import { duelWinRate, raidWinRate, simulateRaid } from "./battle.js";
@@ -33,6 +34,8 @@ function normalizeEditableParty(rawParty) {
       .slice(0, 4)
       .map((member) => ({
         id: String(member.id),
+        level: Math.floor(clamp(member.level ?? 1, 1, 100)),
+        refinements: Array.isArray(member.refinements)?member.refinements.map(r=>({...r})):[],
         equip: member.equip ? String(member.equip) : undefined,
         equipEnh: clamp(member.equipEnh, 0, 99),
         engraved: (Array.isArray(member.engraved) ? member.engraved : []).map((gem) => (
@@ -401,7 +404,7 @@ export async function raidSim(body, selectedMode) {
     addMemberButton.onclick = () => {
       const next = adventurerEntries.find(([id]) => !party.adventurers.some((member) => member.id === id));
       if (!next) return;
-      party.adventurers.push({ id: next[0], equip: undefined, equipEnh: 0, engraved: [] });
+      party.adventurers.push({ id: next[0], level:1, refinements:[], equip: undefined, equipEnh: 0, engraved: [] });
       markChanged();
       renderEditableParty(side);
     };
@@ -434,6 +437,7 @@ export async function raidSim(body, selectedMode) {
         <label class="adv-enh">+<input type="number" min="0" max="99" value="${member.equipEnh || 0}" aria-label="장비 강화도"></label>
         <button type="button" class="adv-x" aria-label="모험가 제외" title="모험가 제외">✕</button>`;
       card.appendChild(main);
+      card.append(growthEditor(member,gameData,markChanged));
       main.querySelector('[data-picker="adventurer"]').replaceWith(createSearchPicker({
         value: member.id,
         choices: adventurerChoices,
@@ -456,7 +460,7 @@ export async function raidSim(body, selectedMode) {
         iconRenderer: (holder, choice, imageClass) => itemIcon(holder, choice.code, imageClass),
         onSelect: (code) => {
           party.adventurers[memberIndex].equip = code || undefined;
-          if (!code) party.adventurers[memberIndex].engraved = [];
+          if (!code) { party.adventurers[memberIndex].engraved = []; party.adventurers[memberIndex].refinements=[]; }
           markChanged();
           renderEditableParty(side);
         },

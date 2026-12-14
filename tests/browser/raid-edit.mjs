@@ -18,8 +18,8 @@ const mount = async () => {
       const nickname = query.nickname || query.userId;
       return { profile: {
         userId: nickname, nickname, spellLevels: { bond_rune: 4, levitation: 3 },
-        gardenRaidDefenseParty: { adventurerIds: ["sorin"], potions: ["frenzy_potion+4"] },
-        adventurerEquipment: { sorin: { itemKey: "dia_scepter+9(refined_amber+7)" } },
+        gardenRaidDefenseParty: { adventurerIds: ["sorin"], levels:{sorin:25}, potions: ["frenzy_potion+4"] },
+        adventurerEquipment: { sorin: { itemKey: "dia_scepter+9(refined_amber+7)[atk_percent+2]" } },
         grid: [[{ ornament: { effectEnabled: true, items: [{ itemKey: "warding_stone+6" }] } }]],
         raidAvailability: { canRaid: true },
       }};
@@ -36,6 +36,14 @@ try {
     await page.locator(`#raid-${side}-form button`).click();
     await page.locator(`#raid-${side}-party .raid-edit-member`).waitFor();
   }
+  const growth=page.locator('#raid-defender-party .combat-growth').first();
+  assert.equal(await growth.getByLabel('모험가 레벨',{exact:true}).inputValue(),'25');
+  await growth.getByLabel('모험가 레벨',{exact:true}).fill('40');
+  await growth.getByLabel('모험가 레벨',{exact:true}).dispatchEvent('change');
+  await growth.locator('summary').click();
+  await growth.getByLabel('ATK 재련',{exact:true}).selectOption('3');
+  assert.equal((await stored()).defenderParty.adventurers[0].level,40);
+  assert.equal((await stored()).defenderParty.adventurers[0].refinements[0].enhancement,3);
   for (const side of ["attacker", "defender"]) {
     const panel = page.locator(`#raid-${side}-party`);
     await panel.getByRole("button", { name: "+ 모험가", exact: true }).click();

@@ -8,7 +8,7 @@ try {
  await page.goto(`${base}/calc/adv/`);await page.locator('#adv-run').waitFor();
  const checks=await page.evaluate(async()=>{
  const gd=await(await fetch('/data/gamedata.json')).json();const n=await(await fetch('/data/names.json')).json();
- const codes=['opal','pearl','dia_crown','dia_gauntlet','dia_veil','dia_sword'];
+ const codes=['opal','pearl','dia_crown','dia_gauntlet','dia_veil','dia_sword','cushion_potion','nap_potion','aftershock_potion','leap_potion','requiem_potion'];
  const results=[];
  for(const code of codes){const sk=n.itemSprites[code];const src=`https://game.alcanthia.com/assets/${n.itemFolders[sk]}/${sk}.png`;
  const okay=await new Promise(resolve=>{const image=new Image();image.onload=()=>resolve(image.naturalWidth>0);image.onerror=()=>resolve(false);image.src=src});results.push({code,src,okay})}

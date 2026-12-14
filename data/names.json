@@ -313,7 +313,12 @@
 "golden_crown": "금빛 왕관",
 "mud_mask": "진흙 가면",
 "beast_horn": "짐승뿔",
-"tablet_shield": "석판 방패"
+"tablet_shield": "석판 방패",
+"cushion_potion": "완충포션",
+"nap_potion": "단잠포션",
+"aftershock_potion": "여파포션",
+"leap_potion": "도약포션",
+"requiem_potion": "진혼포션"
 },
 "skills": {
 "magic_scythe": "혼령낫",
@@ -396,7 +401,8 @@
 "tropical_cove": "열대 해변",
 "autumn": "가을 숲",
 "ghost_party": "유령 파티",
-"harvest_moon_preview": "수확달 축제"
+"harvest_moon_preview": "수확달 축제",
+"leyline_cradle": "맥의 요람"
 },
 "skins": {
 "herb_golden_petal": "herb_golden_petal",
@@ -1326,7 +1332,12 @@
 "golden_crown": "golden_crown",
 "mud_mask": "mud_mask",
 "beast_horn": "beast_horn",
-"tablet_shield": "tablet_shield"
+"tablet_shield": "tablet_shield",
+"cushion_potion": "cushion_potion",
+"nap_potion": "nap_potion",
+"aftershock_potion": "aftershock_potion",
+"leap_potion": "leap_potion",
+"requiem_potion": "requiem_potion"
 },
 "itemFolders": {
 "herb_seed": "plants/seeds",
@@ -1646,6 +1657,11 @@
 "water_channel_creek": "items/ornament",
 "lava_channel_upper_left": "items/ornament",
 "lava_channel_lower_left": "items/ornament",
-"lava_channel_lava_field": "items/ornament"
+"lava_channel_lava_field": "items/ornament",
+"cushion_potion": "potions",
+"nap_potion": "potions",
+"aftershock_potion": "potions",
+"leap_potion": "potions",
+"requiem_potion": "potions"
 }
 }

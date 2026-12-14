@@ -21,7 +21,15 @@ function splitTopLevel(value) {
 
 export function parseItemKey(raw) {
   let key = String(raw || "").trim();
-  if (key.endsWith("~t")) key = key.slice(0, -2);
+  key = key.replace(/~[tsb]+$/, "");
+  const refinements=[];
+  key=key.replace(/\[([^\]]*)\]$/, (_,body)=>{
+    for(const part of body.split(",")){
+      const match=/^([a-z_]+)\+([0-3])$/.exec(part);
+      if(match&&!refinements.some(r=>r.effect===match[1])) refinements.push({effect:match[1],enhancement:Number(match[2])});
+    }
+    return "";
+  });
 
   let base = key;
   let engravings = [];
@@ -43,6 +51,7 @@ export function parseItemKey(raw) {
     enh: enhancement,
     enhancement,
     engravings,
+    ...(refinements.length?{refinements}:{}),
   };
 }
 

@@ -10,7 +10,7 @@ const STATUS_NAMES = {
   poison: "중독", stun: "스턴", sleep: "수면", heal_block: "회복 불가", cc_immune: "CC 면역",
   undying: "불사", afterimage: "잔상", frozen: "빙결", blind: "실명", splash: "공명",
   damage_reflect: "반사", dmg_cap: "피해 상한", def_pierce: "관통", anti_magic: "항마",
-  potion_guard: "장막", backflow: "역류",
+  potion_guard: "장막", backflow: "역류", shield:"보호막", damage_delay:"피해 지연", delayed_damage:"지연 피해", ignore_taunt:"도발 무시", revive_block:"부활 불가",
 };
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -143,9 +143,9 @@ export function renderCombatFlow(sample, {
         const mpPct = maxMp ? clamp(mp / maxMp * 100, 0, 100) : 0;
         const critical = hp > 0 && hp < 1;
         const statuses = (unit.statusEffects || [])
-          .filter((status) => status.turnsLeft !== 0)
+          .filter((status) => status.type === "shield" || status.turnsLeft !== 0)
           .slice(0, 4)
-          .map((status) => `<span class="adv-status" title="${escapeHtml(status.type)}">${escapeHtml(STATUS_NAMES[status.type] || status.type)}${status.turnsLeft != null ? ` ${status.turnsLeft}${status.durationUnit === "actions" ? "회" : status.durationUnit === "attacks" ? "공격" : "턴"}` : ""}</span>`)
+          .map((status) => `<span class="adv-status" title="${escapeHtml(status.type)}">${escapeHtml(STATUS_NAMES[status.type] || status.type)}${status.type === "shield" ? ` ${Math.round(status.flat || 0)} (소진 시까지)` : status.turnsLeft != null ? ` ${status.turnsLeft}${status.durationUnit === "actions" ? "회" : status.durationUnit === "attacks" ? "공격" : "턴"}` : ""}</span>`)
           .join("");
         return `<div class="adv-state-unit${hp <= 0 ? " dead" : ""}${critical ? " critical" : ""}" style="--hp:${hpPct.toFixed(1)}%;--mp:${mpPct.toFixed(1)}%">
           <span class="adv-state-icon" data-battle-unit="${escapeHtml(unit.unitId)}"></span>

@@ -1,3 +1,4 @@
+import { normalizeGrowth } from "./combat_growth.js";
 import { runBattle, setBattleItems } from "./battle_engine.js";
 const AB = Object.freeze({crystalDivination:0,extraLoot:0,potionPreserve:0});
 function onyxDamageMultiplier(gems) {
@@ -22,16 +23,19 @@ export function buildAlly(advList, gd, raid=false){
   return advList.filter(a=>a&&a.id).map((a,idx)=>{ const adv=gd.adventurers[a.id]; if(!adv) throw new Error("모험가 없음: "+a.id);
     if(seen.has(a.id)) throw new Error("같은 모험가는 한 번만 편성할 수 있습니다: "+adv.name);
     seen.add(a.id);
+    const {level, refinements}=normalizeGrowth(a,gd);
+    const grown={...adv,atk:adv.atk*(100+5*(level-1))/100,def:adv.def*(100+5*(level-1))/100,hp:adv.hp*(100+2*(level-1))/100,mp:adv.mp*(100+2*(level-1))/100};
+    const bonus=key=>1+(gd.refinement_effects?.[key]?.step||0)*((refinements.find(r=>r.effect===key)?.enhancement??-1)+1)/100;
     const eq=a.equip?scaleEquip(gd.equipment_stats[a.equip], a.equipEnh||0, a.engraved||[]):null;
-    return { id:`${a.id}_${idx}`, name:adv.name, spriteKey:adv.spriteKey, rawAtk:adv.atk, rawDef:adv.def,
-      baseAtk:adv.atk+(eq?.atk||0), baseDef:adv.def+(eq?.def||0), equipmentItemCode:a.equip,
-      maxHp:Math.max(1,adv.hp+(eq?.hp||0)), maxMp:Math.max(0,adv.mp+(eq?.mp||0)), smart:true, skills:adv.skills, engravedGems:(a.engraved||[]).filter(Boolean),
+    return { id:`${a.id}_${idx}`, name:adv.name, level, refinements, targetKind:"adventurer", spriteKey:adv.spriteKey, rawAtk:grown.atk, rawDef:grown.def,
+      baseAtk:(grown.atk+(eq?.atk||0))*bonus("atk_percent"), baseDef:(grown.def+(eq?.def||0))*bonus("def_percent"), equipmentItemCode:a.equip,
+      maxHp:Math.max(1,(grown.hp+(eq?.hp||0))*bonus("hp_percent")), maxMp:Math.max(0,(grown.mp+(eq?.mp||0))*bonus("mp_percent")), smart:true, skills:adv.skills, engravedGems:(a.engraved||[]).filter(Boolean),
       ...(raid?{damageTakenMultiplier:onyxDamageMultiplier(a.engraved)}:{}) }; });
 }
 export function buildEnemy(monIds, gd, difficulty=0){
   const mult=nightmareFactor(difficulty);
   return monIds.map((mid,idx)=>{ const m=gd.monsters[mid]; if(!m) throw new Error("몬스터 없음: "+mid);
-    return { id:`${mid}_${idx}`, name:m.name, spriteKey:m.spriteKey, rawAtk:m.atk*mult, rawDef:m.def*mult, baseAtk:m.atk*mult, baseDef:m.def*mult, maxHp:m.hp*mult, maxMp:m.mp*mult, smart:true, skills:m.skills }; });
+    return { id:`${mid}_${idx}`, name:m.name, targetKind:"monster", spriteKey:m.spriteKey, rawAtk:m.atk*mult, rawDef:m.def*mult, baseAtk:m.atk*mult, baseDef:m.def*mult, maxHp:m.hp*mult, maxMp:m.mp*mult, smart:true, skills:m.skills }; });
 }
 function buildPotions(potList, gd){
   return (potList||[]).map(p=>{ const pc=gd.potion_combat?.[p.code]; if(!pc) return null; const enh=Math.max(0,Math.min(40,p.enh||0));

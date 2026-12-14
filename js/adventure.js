@@ -1,3 +1,4 @@
+import { growthEditor, normalizeGrowth } from "./combat_growth.js";
 import { partyOrderControls } from "./party_order.js";
 // ⚔️ 모험 전투 시뮬레이터 (계산기 서브탭)
 import { gamedata } from "./api.js";
@@ -81,13 +82,14 @@ export async function advSim(body) {
         : null;
     });
   };
-  const defaultParty = () => advs.slice(0, 4).map(([id]) => ({ id, equip: "", equipEnh: 0, engraved: [] }));
+  const defaultParty = () => advs.slice(0, 4).map(([id]) => ({ id, level:1, refinements:[], equip: "", equipEnh: 0, engraved: [] }));
   const loadSettings = () => {
     try {
       const raw = JSON.parse(localStorage.getItem(ADV_STORE) || "null");
       if (!raw || typeof raw !== "object") throw new Error("empty");
       const savedParty = Array.isArray(raw.party) ? raw.party.slice(0, 4).filter((p) => p && advSet.has(p.id)).map((p) => ({
         id: p.id,
+        ...normalizeGrowth(p,g),
         equip: eqSet.has(p.equip) ? p.equip : "",
         equipEnh: clamp(p.equipEnh, 0, 99),
         engraved: eqSet.has(p.equip) ? normalizeEngraved(p) : [],
@@ -356,6 +358,7 @@ export async function advSim(body) {
         <label class="adv-enh">+<input type="number" min="0" max="99" value="${p.equipEnh}" data-i="${i}" data-f="equipEnh" class="adv-enh-in"></label>
         <button class="adv-x" data-i="${i}" data-t="p">✕</button>`;
       member.appendChild(row);
+      member.append(growthEditor(p,g,()=>{saveSettings(); q("#adv-result").textContent="편성이 변경되었습니다. 다시 출정해 주세요.";}));
       el.appendChild(member);
       row.querySelector('[data-item-picker="adventurer"]').replaceWith(createPicker({
         value: p.id,
@@ -374,7 +377,7 @@ export async function advSim(body) {
         className: "adv-equip-picker",
         onSelect: (code) => {
           party[i].equip = code;
-          if (!code) party[i].engraved = [];
+          if (!code) { party[i].engraved = []; party[i].refinements=[]; }
           saveSettings();
           renderParty();
         },
@@ -473,7 +476,7 @@ export async function advSim(body) {
   // 고정 강화도에서 각 모험가 장비를 그리디 최적화 (승률 최대) — 스킬/MP 자동 반영
   function optimizeEquip(ids, zid, enh, pool) {
     const chosen = ids.map((id) => initEq(g.adventurers[id].type, pool));
-    const wrOf = (arr) => winRate({ adventurers: ids.map((id, j) => ({ id, equip: arr[j], equipEnh: enh })), potions: [], skills: {}, difficulty: nightmare }, zid, g, 35).rate;
+    const wrOf = (arr) => winRate({ adventurers: ids.map((id, j) => ({ id, level:1, refinements:[], equip: arr[j], equipEnh: enh })), potions: [], skills: {}, difficulty: nightmare }, zid, g, 35).rate;
     for (let i = 0; i < ids.length; i++) {
       let bEq = chosen[i], bWr = wrOf(chosen);
       for (const c of pool) {
@@ -493,7 +496,7 @@ export async function advSim(body) {
   // 포션 최대 4개를 그리디로 선택 — "12초(1턴) 강화도"를 가장 많이 줄이는 포션 우선(폭딜 포션 반영),
   // 12초 불가면 "클리어 강화도" 최소화. (게임 AI 자동사용 반영)
   function optimizePotions(ids, eq, zid) {
-    const mkp = (e, pots) => ({ adventurers: ids.map((id, j) => ({ id, equip: eq[j], equipEnh: e })), potions: pots, skills: {}, difficulty: nightmare });
+    const mkp = (e, pots) => ({ adventurers: ids.map((id, j) => ({ id, level:1, refinements:[], equip: eq[j], equipEnh: e })), potions: pots, skills: {}, difficulty: nightmare });
     const evalE = (pots) => {
       let clearE = null, fastE = null;
       for (let e = 0; e <= POT_MAXE; e++) {
@@ -542,7 +545,7 @@ export async function advSim(body) {
     const evalComp = (ids) => {   // 기본장비 기준 12초(없으면 클리어) 강화도 — 낮을수록 좋음
       let clearE = null, fastE = null;
       for (let e = 0; e <= 12; e++) {
-        const r = winRate({ adventurers: ids.map((id) => ({ id, equip: eqOf(id), equipEnh: e })), potions: [], skills: {}, difficulty: nightmare }, zid, g, 30);
+        const r = winRate({ adventurers: ids.map((id) => ({ id, level:1, refinements:[], equip: eqOf(id), equipEnh: e })), potions: [], skills: {}, difficulty: nightmare }, zid, g, 30);
         if (clearE == null && r.rate >= 0.9) clearE = e;
         if (r.rate >= 0.9 && r.avgDurationMsOnWin != null && r.avgDurationMsOnWin <= 12000) { fastE = e; break; }
       }
@@ -570,7 +573,7 @@ export async function advSim(body) {
     return SETTINGS.map((a) => {
       const ids = bestParty(a.grades, a.pool, zid);
       const baseEq = ids.map((id) => initEq(g.adventurers[id].type, a.pool));
-      const mk = (eq, e) => ({ adventurers: ids.map((id, j) => ({ id, equip: eq[j], equipEnh: e })), potions: [], skills: {}, difficulty: nightmare });
+      const mk = (eq, e) => ({ adventurers: ids.map((id, j) => ({ id, level:1, refinements:[], equip: eq[j], equipEnh: e })), potions: [], skills: {}, difficulty: nightmare });
       let e0 = null;
       for (let e = 0; e <= MAXE; e++) { if (winRate(mk(baseEq, e), zid, g, 40).rate >= 0.85) { e0 = e; break; } }
       const eq = optimizeEquip(ids, zid, e0 != null ? e0 : MAXE, a.pool);
@@ -578,10 +581,10 @@ export async function advSim(body) {
       const { pots, clearE: rawClear, fastE: rawFast } = optimizePotions(ids, eq, zid);
       const clearE = rawClear != null && rawClear <= MAXE ? rawClear : null;
       const fastE = rawFast != null && rawFast <= MAXE ? rawFast : null;
-      const mkp = (e) => ({ adventurers: ids.map((id, j) => ({ id, equip: eq[j], equipEnh: e })), potions: pots, skills: {}, difficulty: nightmare });
+      const mkp = (e) => ({ adventurers: ids.map((id, j) => ({ id, level:1, refinements:[], equip: eq[j], equipEnh: e })), potions: pots, skills: {}, difficulty: nightmare });
       const conf = clearE != null ? winRate(mkp(clearE), zid, g, 200) : null;
       // 세공(호박석 스턴) 포함 버전 — 장비·세공 동일 강화도로 묶어 최소 강화도 탐색
-      const mkg = (e) => ({ adventurers: ids.map((id, j) => ({ id, equip: eq[j], equipEnh: e, engraved: [{ itemCode: "refined_amber", enhancement: e }] })), potions: pots, skills: {}, difficulty: nightmare });
+      const mkg = (e) => ({ adventurers: ids.map((id, j) => ({ id, level:1, refinements:[], equip: eq[j], equipEnh: e, engraved: [{ itemCode: "refined_amber", enhancement: e }] })), potions: pots, skills: {}, difficulty: nightmare });
       let gemClearE = null, gemFastE = null;
       for (let e = 0; e <= MAXE; e++) { const r = winRate(mkg(e), zid, g, 40); if (gemClearE == null && r.rate >= 0.9) gemClearE = e; if (r.rate >= 0.9 && r.avgDurationMsOnWin != null && r.avgDurationMsOnWin <= 12000) { gemFastE = e; break; } }
       gemClearE = gemClearE != null && gemClearE <= MAXE ? gemClearE : null;
@@ -638,7 +641,7 @@ export async function advSim(body) {
   });
   body.addEventListener("click", (e) => {
     const t = e.target;
-    if (t.id === "adv-addp") { if (party.length < 4) { party.push({ id: advs[0][0], equip: "", equipEnh: 0, engraved: [] }); saveSettings(); renderParty(); } }
+    if (t.id === "adv-addp") { if (party.length < 4) { party.push({ id: advs[0][0], level:1, refinements:[], equip: "", equipEnh: 0, engraved: [] }); saveSettings(); renderParty(); } }
     else if (t.id === "adv-addpot") { if (pots.length < 4) { pots.push({ code: potions[0], enh: 0 }); saveSettings(); renderPots(); } }
     else if (t.classList.contains("adv-add-socket")) {
       const member = party[+t.dataset.i];
@@ -665,7 +668,7 @@ export async function advSim(body) {
       q("#adv-recnote").innerHTML = `<div class="adv-rec-r calc">🎯 추천 파티 계산 중… <span class="muted">(잠시만요)</span></div>`;
       setTimeout(() => {
         recOptions = recommendAll(zoneId);
-        q("#adv-recnote").innerHTML = `<div class="adv-rec-h">🎯 진행도별 추천 <span class="muted">(편성·장비·포션 시뮬 최적 · ★4=다이아, ★5=존12 해금 · ${nightmare > 0 ? `악몽 ${nightmare}단계` : "일반"})</span></div>
+        q("#adv-recnote").innerHTML = `<div class="adv-rec-h">🎯 진행도별 추천 <span class="muted">(Lv1·재련 없음 기준 · 편성·장비·포션 시뮬 최적 · ★4=다이아, ★5=존12 해금 · ${nightmare > 0 ? `악몽 ${nightmare}단계` : "일반"})</span></div>
           <div class="adv-rec-tip">💡 추천 데미지 포션(유성·용암정수·폭발)은 <b>최초 클리어용</b>. 반복 모험은 <b>실제 행동 수·포션 소모</b>도 함께 비교하세요.</div>` +
           recOptions.map((o, i) => {
             const pnames = o.ids.map((id, j) => `${g.adventurers[id].name}<span class="muted">(${nm(o.equip[j]).replace(/^다이아 /, "")})</span>`).join(" · ");
@@ -701,6 +704,7 @@ export async function advSim(body) {
     const partyObj = {
       adventurers: party.map((p) => ({
         id: p.id,
+        ...normalizeGrowth(p,g),
         equip: p.equip || undefined,
         equipEnh: p.equipEnh,
         engraved: p.equip

@@ -8,10 +8,16 @@ import re
 
 def sync_combat_data(source, data):
     from regen_names import parent_object, split_top
-    formatters = set(re.findall(r'function (\w+)\(t\)\{return t\.toLocaleString\(\)\}', source))
-    helpers = dict(re.findall(r'function (\w+)\(t\)\{return ([^{};]+)\}', source))
+    formatters = set(re.findall(r'function ([\w$]+)\(t\)\{return t\.toLocaleString\(\)\}', source))
+    helpers = dict(re.findall(r'function ([\w$]+)\(t\)\{return ([^{};]+)\}', source))
+
+    object_helpers = {}
+    for name, body in re.findall(r'function ([\w$]+)\(t\)\{return\{([^{}]+)\}\}', source):
+        object_helpers[name] = dict(split_top('{' + body + '}'))
 
     def expand(expr, depth=0):
+        expr = re.sub(r'([\w$]+)\(([^()]*)\)\.([a-z]+)',
+            lambda m: '(' + re.sub(r'\bt\b', '(' + m[2] + ')', object_helpers[m[1]][m[3]]) + ')' if m[1] in object_helpers and m[3] in object_helpers[m[1]] else m[0], expr)
         if depth > 12:
             raise ValueError('Combat formula recursion')
         # Only known one-argument arithmetic helpers are expanded. Formatting is
@@ -78,14 +84,16 @@ def sync_combat_data(source, data):
         effects = fields['effects'].split('=>', 1)[1]
         desc = fields['description'].split('=>', 1)[1]
         template = re.search(r'`([^`]+)`', desc)
-        base = re.search(r'"([^"]+)"$', desc).group(1)
+        base_match = re.search(r'"([^"]+)"$', desc) or re.search(r'\?"([^"]+)":', desc)
+        if not base_match: raise ValueError('Unsupported potion description: ' + code)
+        base = base_match.group(1)
         formula = None
         if template:
             # The outer display-number helper is formatting only.
             formula = template.group(1)
             def expression(m):
                 expr = m.group(1)
-                wrapper = re.fullmatch(r'(\w+)\((.*)\)', expr)
+                wrapper = re.fullmatch(r'([\w$]+)\((.*)\)', expr)
                 if wrapper and wrapper.group(1) in formatters: expr = wrapper.group(2)
                 number(expr, 0)  # reject anything outside the numeric grammar
                 return '${' + re.sub(r'\bt\b', 'e', ast.unparse(ast.parse(expand(expr), mode='eval'))) + '}'
@@ -106,14 +114,15 @@ def sync_combat_data(source, data):
     if len(data['adventurers']) < 20: raise ValueError('Incomplete adventurer table')
     # Production monster basics use one small declarative skill constructor.
     monsters = parent_object(source, 'wolf:{name:')
-    helper = re.search(r'(\w+)=\(t,e,n=1\)=>\(\{id:`\$\{t\}_atk`,spriteKey:`monskill_\$\{t\}_atk`,name:e,description:"기본 공격",type:"attack",coefficient:n,mpCost:0,cooldown:0\}\)', source)
+    helper = re.search(r'([\w$]+)=\(t,e,n=1,i=`monskill_\$\{t\}_atk`\)=>\(\{id:`\$\{t\}_atk`,spriteKey:i,name:e,description:"기본 공격",type:"attack",coefficient:n,mpCost:0,cooldown:0\}\)', source)
     if not monsters or not helper: raise ValueError('Monster literal/attack constructor changed')
     def basic(m):
-        code, name, coefficient = m.groups()
-        return '{id:' + json.dumps(code+'_atk') + ',spriteKey:' + json.dumps('monskill_'+code+'_atk') + ',name:' + json.dumps(name) + ',description:"기본 공격",type:"attack",coefficient:' + (coefficient or '1') + ',mpCost:0,cooldown:0}'
-    monsters = re.sub(re.escape(helper.group(1)) + r'\("([a-z_]+)","([^"\\]+)"(?:,([.0-9]+))?\)', basic, monsters)
+        code, name, coefficient, sprite = m.groups()
+        return '{id:' + json.dumps(code+'_atk') + ',spriteKey:' + json.dumps(sprite or 'monskill_'+code+'_atk') + ',name:' + json.dumps(name) + ',description:"기본 공격",type:"attack",coefficient:' + (coefficient or '1') + ',mpCost:0,cooldown:0}'
+    monsters = re.sub(re.escape(helper.group(1)) + r'\("([a-z_]+)","([^"\\]+)"(?:,([.0-9]+))?(?:,"([a-z_]+)")?\)', basic, monsters)
     data['monsters'] = literal(monsters)
     data['equipment_stats'] = literal(parent_object(source, 'dia_scepter:{atk:'))
+    data['refinement_effects'] = literal(parent_object(source, 'atk_percent:{name:'))
     zones = parent_object(source, 'beginner_forest:{name:')
     if not zones: raise ValueError('Zone table missing')
     for code, entry in split_top(zones):

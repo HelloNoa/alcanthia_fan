@@ -13,6 +13,11 @@ const clamp = (value, min, max) => Math.max(
   Math.min(max, Number.isFinite(Number(value)) ? Number(value) : min),
 );
 
+function refinementSuffix(refinements) {
+  const rows=(Array.isArray(refinements)?refinements:[]).filter(r=>r&&/^[a-z_]+$/.test(r.effect)&&Number.isInteger(r.enhancement)&&r.enhancement>=0&&r.enhancement<=3);
+  return rows.length?`[${rows.map(r=>`${r.effect}+${r.enhancement}`).join(",")}]`:"";
+}
+
 function equipmentKeyFor(profile, defenseParty, member, adventurerId) {
   if (member && typeof member === "object") {
     if (member.itemKey) return member.itemKey;
@@ -23,7 +28,7 @@ function equipmentKeyFor(profile, defenseParty, member, adventurerId) {
         .filter(Boolean)
         .map((slot) => `${slot.itemCode || slot.code}+${Math.max(0, Number(slot.enhancement ?? slot.enh) || 0)}`)
         .join(",");
-      return `${member.equip}${suffix}${engraved ? `(${engraved})` : ""}`;
+      return `${member.equip}${suffix}${engraved ? `(${engraved})` : ""}${refinementSuffix(member.refinements)}`;
     }
   }
 
@@ -35,7 +40,7 @@ function equipmentKeyFor(profile, defenseParty, member, adventurerId) {
   if (direct?.itemCode) {
     const gems = (direct.engraved || []).filter(Boolean)
       .map(gem => `${gem.itemCode}+${Math.max(0, Number(gem.enhancement) || 0)}`).join(",");
-    return `${direct.itemCode}+${Math.max(0, Number(direct.enhancement) || 0)}${gems ? `(${gems})` : ""}`;
+    return `${direct.itemCode}+${Math.max(0, Number(direct.enhancement) || 0)}${gems ? `(${gems})` : ""}${refinementSuffix(direct.refinements)}`;
   }
   return undefined;
 }
@@ -122,6 +127,8 @@ export function normalizeRaidProfile(payload, gameData, mode = "raid") {
 
     adventurers.push({
       id,
+      ...(member?.level != null || defenseParty?.levels?.[id] != null ? {level:Math.floor(clamp(member?.level ?? defenseParty.levels[id],1,100))}:{}),
+      ...((parsed?.refinements || member?.refinements)?.length ? {refinements:parsed?.refinements || member.refinements}:{}),
       equip: parsed?.code || undefined,
       equipEnh: parsed?.enhancement || 0,
       engraved,
